@@ -1,0 +1,141 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260218160950
+Username: BALAJI\Balaji
+RunAs User: BALAJI\Balaji
+Configuration Name: 
+Machine: BALAJI (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File reproduce_issue.ps1
+Process ID: 10624
+PSVersion: 5.1.26100.7705
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.7705
+BuildVersion: 10.0.26100.7705
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is reproduce_output.txt
+Registering Driver: driver179369286@test.com
+PS>TerminatingError(Invoke-RestMethod): "Unable to connect to the remote server"
+Invoke-RestMethod : Unable to connect to the remote server
+At C:\Users\Balaji\.gemini\antigravity\scratch\ride-sharing-app\backend\reproduce_issue.ps1:25 char:16
++ ... gResponse = Invoke-RestMethod -Method Post -Uri "$baseUrl/auth/regist ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Invoke-RestMethod], WebException
+    + FullyQualifiedErrorId : System.Net.WebException,Microsoft.PowerShell.Commands.InvokeRestMethodCommand
+Invoke-RestMethod :
+Unable to connect to
+the remote server
+At C:\Users\Balaji\.gemi
+ni\antigravity\scratch\r
+ide-sharing-app\backend\
+reproduce_issue.ps1:25
+char:16
++ ... gResponse =
+Invoke-RestMethod
+-Method Post -Uri
+"$baseUrl/auth/regist
+...
++                 ~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~
+    + CategoryInfo
+        : NotSpecified
+  : (:) [Invoke-RestM
+ ethod], WebExceptio
+n
+    + FullyQualifiedErr
+   orId : System.Net.W
+  ebException,Microso
+ ft.PowerShell.Comma
+nds.InvokeRestMetho
+dCommand
+
+Registration Response:
+Logging in Admin...
+PS>TerminatingError(Invoke-RestMethod): "Unable to connect to the remote server"
+Invoke-RestMethod : Unable to connect to the remote server
+At C:\Users\Balaji\.gemini\antigravity\scratch\ride-sharing-app\backend\reproduce_issue.ps1:31 char:14
++ ... adminAuth = Invoke-RestMethod -Method Post -Uri "$baseUrl/auth/login" ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Invoke-RestMethod], WebException
+    + FullyQualifiedErrorId : System.Net.WebException,Microsoft.PowerShell.Commands.InvokeRestMethodCommand
+Invoke-RestMethod :
+Unable to connect to
+the remote server
+At C:\Users\Balaji\.gemi
+ni\antigravity\scratch\r
+ide-sharing-app\backend\
+reproduce_issue.ps1:31
+char:14
++ ... adminAuth =
+Invoke-RestMethod
+-Method Post -Uri
+"$baseUrl/auth/login"
+...
++                 ~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~
+    + CategoryInfo
+        : NotSpecified
+  : (:) [Invoke-RestM
+ ethod], WebExceptio
+n
+    + FullyQualifiedErr
+   orId : System.Net.W
+  ebException,Microso
+ ft.PowerShell.Comma
+nds.InvokeRestMetho
+dCommand
+
+Admin Token received.
+Fetching Pending Approvals...
+PS>TerminatingError(Invoke-RestMethod): "Unable to connect to the remote server"
+Invoke-RestMethod : Unable to connect to the remote server
+At C:\Users\Balaji\.gemini\antigravity\scratch\ride-sharing-app\backend\reproduce_issue.ps1:37 char:12
++ $pending = Invoke-RestMethod -Method Get -Uri "$baseUrl/admin/approva ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-RestMethod], 
+WebException
+    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeRestMethodCommand
+Invoke-RestMethod :
+Unable to connect to
+the remote server
+At C:\Users\Balaji\.gemi
+ni\antigravity\scratch\r
+ide-sharing-app\backend\
+reproduce_issue.ps1:37
+char:12
++ $pending =
+Invoke-RestMethod
+-Method Get -Uri
+"$baseUrl/admin/approva
+...
++            ~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo
+        : InvalidOpera
+  tion: (System.Net.H
+ ttpWebRequest:HttpW
+ebRequest) [Invoke-
+RestMethod], WebExc
+eption
+    + FullyQualifiedErr
+   orId : WebCmdletWeb
+  ResponseException,M
+ icrosoft.PowerShell
+.Commands.InvokeRes
+tMethodCommand
+
+Error: Pending request not found for driver179369286@test.com
+Waiting for email log...
+Error: Could not find temp password in logs.
+**********************
+Windows PowerShell transcript end
+End time: 20260218161009
+**********************

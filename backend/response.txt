@@ -1,0 +1,1 @@
+{"timestamp":"2026-02-16T10:22:55.8768543","status":400,"error":"Validation Failed","message":"{fullName=Full Name is required}","path":"/api/auth/register/user"}
