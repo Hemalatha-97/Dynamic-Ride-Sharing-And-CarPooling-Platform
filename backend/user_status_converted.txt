@@ -1,0 +1,17 @@
+﻿mysql : mysql: [Warning] Using a password on the command line interface can be 
+insecure.
+At line:1 char:1
++ mysql -u root -pSaha@93470 -e "USE ride_sharing_db; SELECT * FROM use ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (mysql: [Warning...an be insecure.: 
+   String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+id	address	city	country	dob	first_name	gender	last_name	phone	pincode	state	status
+2	123 Main St	Test City	India	1990-01-01	Test	Male	Passenger	9876543210	500001	TS	APPROVED
+4	dhone	kurnool	India		Pushpa	Female	Pullem	9493322695	518222	AdhraPradesh	APPROVED
+5	123 Main St	Test City	India	1990-01-01	Test	Male	Passenger	9876543212	500001	TS	APPROVED
+6	123 Main St	Test City	India	1990-01-01	Test	Male	Passenger	9876543213	500001	TS	PENDING
+7	123 Main St	Test City	Test Country	1990-01-01	Test	Male	NoPass	1234567890	123456	Test State	PENDING
+9	dhone	kurnool	India	2005-10-02	hemalatha	Female	pullem	9493322695	518222	AdhraPradesh	PENDING
+ERROR 1146 (42S02) at line 1: Table 'ride_sharing_db.drivers' doesn't exist

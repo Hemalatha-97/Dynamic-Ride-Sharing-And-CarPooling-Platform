@@ -27,4 +27,6 @@ public class DriverResponse {
     private String gender;
 
     private java.util.Map<String, String> documents;
+    private java.util.List<VehicleResponse> vehicles;
+    private Double totalEarnings;
 }

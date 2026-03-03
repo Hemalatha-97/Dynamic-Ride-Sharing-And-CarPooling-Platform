@@ -57,4 +57,13 @@ public class AuthController {
         authService.changePassword(currentPrincipalName, request);
         return ResponseEntity.ok(new ApiResponse(true, "Password changed successfully."));
     }
+
+    @GetMapping("/profile")
+    public ResponseEntity<ApiResponse> getProfile() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+
+        JwtResponse profile = authService.getProfile(email);
+        return ResponseEntity.ok(new ApiResponse(true, "Profile fetched successfully", profile));
+    }
 }

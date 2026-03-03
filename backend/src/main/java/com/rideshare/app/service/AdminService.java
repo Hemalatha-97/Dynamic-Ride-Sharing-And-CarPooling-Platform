@@ -1,6 +1,6 @@
 package com.rideshare.app.service;
 
-import com.rideshare.app.dto.request.ApprovalActionRequest;
+import com.rideshare.app.dto.request.AdminApprovalRequest;
 import com.rideshare.app.dto.response.PendingApprovalResponse;
 import com.rideshare.app.dto.response.UserResponse;
 import com.rideshare.app.model.*;
@@ -67,7 +67,7 @@ public class AdminService {
     }
 
     @Transactional
-    public void processApproval(Long requestId, ApprovalActionRequest actionRequest, String adminEmail) {
+    public void processApproval(Long requestId, AdminApprovalRequest actionRequest, String adminEmail) {
         ApprovalRequest request = approvalRequestRepository.findById(requestId)
                 .orElseThrow(() -> new RuntimeException("Request not found"));
 
@@ -203,10 +203,11 @@ public class AdminService {
             if (displayName == null || displayName.trim().isEmpty()) {
                 displayName = "User " + user.getId();
             }
+            String email = user.getLoginCredential() != null ? user.getLoginCredential().getEmail() : "N/A";
             allUsers.add(UserResponse.builder()
                     .id(user.getId())
                     .fullName(displayName)
-                    .email(user.getLoginCredential().getEmail())
+                    .email(email)
                     .phone(user.getPhone())
                     .address(user.getAddress())
                     .city(user.getCity())
@@ -230,10 +231,11 @@ public class AdminService {
                     displayName = "Driver " + driver.getId();
                 }
             }
+            String email = driver.getLoginCredential() != null ? driver.getLoginCredential().getEmail() : "N/A";
             allUsers.add(UserResponse.builder()
                     .id(driver.getId())
                     .fullName(displayName)
-                    .email(driver.getLoginCredential().getEmail())
+                    .email(email)
                     .phone(driver.getPhone())
                     .address(driver.getAddress())
                     .city(driver.getCity())

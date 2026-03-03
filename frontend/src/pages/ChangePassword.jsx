@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { FaLock, FaKey, FaCheckCircle, FaExclamationCircle } from 'react-icons/fa';
 import { authService } from '../services/api';
@@ -65,7 +66,10 @@ const ChangePassword = () => {
                     </div>
                 </div>
 
-                <form onSubmit={handleSubmit} className="p-8 space-y-6">
+                <form onSubmit={handleSubmit} method="POST" action="#" className="p-8 space-y-6">
+                    {/* Hidden username field for browser credential linking */}
+                    <input type="text" name="username" value={email} readOnly className="hidden" autoComplete="username" />
+
                     {status.message && !showModal && (
                         <div className={`p-4 rounded-xl flex items-center gap-3 text-sm font-bold ${status.type === 'error' ? 'bg-red-50 text-red-600' : 'bg-green-50 text-green-600'}`}>
                             {status.type === 'error' ? <FaExclamationCircle /> : <FaCheckCircle />}
@@ -83,6 +87,7 @@ const ChangePassword = () => {
                                     name="oldPassword"
                                     value={passwords.oldPassword}
                                     onChange={handleChange}
+                                    autoComplete="current-password"
                                     className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition font-medium text-slate-700"
                                     placeholder="Enter current password"
                                     required
@@ -99,6 +104,7 @@ const ChangePassword = () => {
                                     name="newPassword"
                                     value={passwords.newPassword}
                                     onChange={handleChange}
+                                    autoComplete="new-password"
                                     className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition font-medium text-slate-700"
                                     placeholder="Enter new password"
                                     required
@@ -115,6 +121,7 @@ const ChangePassword = () => {
                                     name="confirmPassword"
                                     value={passwords.confirmPassword}
                                     onChange={handleChange}
+                                    autoComplete="new-password"
                                     className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition font-medium text-slate-700"
                                     placeholder="Confirm new password"
                                     required
@@ -133,15 +140,18 @@ const ChangePassword = () => {
                 </form>
             </div>
 
-            <StatusModal
-                isOpen={showModal}
-                type={status.type}
-                title={status.type === 'success' ? 'Password Changed' : 'Error'}
-                message={status.message}
-                actionLabel="Continue to Dashboard"
-                onAction={handleModalClose}
-                onClose={handleModalClose}
-            />
+            <AnimatePresence>
+                {showModal && (
+                    <StatusModal
+                        type={status.type}
+                        title={status.type === 'success' ? 'Password Changed' : 'Error'}
+                        message={status.message}
+                        actionLabel="Continue to Dashboard"
+                        onAction={handleModalClose}
+                        onClose={handleModalClose}
+                    />
+                )}
+            </AnimatePresence>
         </div>
     );
 };

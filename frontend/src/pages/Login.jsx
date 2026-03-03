@@ -152,7 +152,7 @@ const Login = () => {
                                 />
                             </div>
                             <div className="flex justify-end pt-1">
-                                <Link to="/forgot-password" className="text-xs font-bold text-primary hover:text-primary-hover transition">
+                                <Link to="/forgot-password" name="forgot-password" className="text-xs font-bold text-primary hover:text-primary-hover transition">
                                     Forgot password?
                                 </Link>
                             </div>
@@ -161,7 +161,7 @@ const Login = () => {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full bg-gradient-to-r from-orange-500 to-amber-600 text-white py-4 rounded-xl font-bold text-lg shadow-xl shadow-orange-500/30 hover:shadow-2xl hover:shadow-orange-500/40 hover:-translate-y-1 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-6 border border-white/10"
+                            className="w-full bg-gradient-to-r from-primary to-primary-hover text-white py-4 rounded-xl font-bold text-lg shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/40 hover:-translate-y-1 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-6 border border-white/10"
                         >
                             {loading ? <span className="animate-pulse">Signing in...</span> : <>Log In <span className="text-white/70 group-hover:text-white transition-colors">&rarr;</span></>}
                         </button>

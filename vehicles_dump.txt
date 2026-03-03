@@ -1,0 +1,3 @@
+﻿id	vehicle_model	vehicle_number	vehicle_type	driver_id
+1	toyota	ABC123	Car	2
+2	Toyota Prius	REG-LINK	Car	3

@@ -21,6 +21,8 @@ public class RideResponse {
     private Double distanceKm;
     private LocalDateTime departureTime;
     private Double price;
+    private Double basePrice;
+    private Double farePricePerSeat;
     private Double pricePerKm;
     private Integer seats;
     private RideStatus status;
@@ -28,4 +30,7 @@ public class RideResponse {
     private List<String> dropLocations;
     private String driverName;
     private String driverVehicle;
+    private Long vehicleId;
+    private String vehicleType;
+    private String vehicleNumber;
 }

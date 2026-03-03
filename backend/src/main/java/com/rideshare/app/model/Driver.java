@@ -54,10 +54,18 @@ public class Driver {
     @Column(name = "vehicle_details")
     private String vehicleDetails;
 
+    @OneToMany(mappedBy = "driver", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ToString.Exclude
+    private List<Vehicle> vehicles;
+
     @Enumerated(EnumType.STRING)
     private ApprovalStatus status = ApprovalStatus.PENDING;
 
     @OneToMany(mappedBy = "driver", cascade = CascadeType.ALL, orphanRemoval = true)
     @ToString.Exclude
     private List<DriverDocument> documents;
+
+    public String getFullName() {
+        return (firstName != null ? firstName : "") + " " + (lastName != null ? lastName : "");
+    }
 }

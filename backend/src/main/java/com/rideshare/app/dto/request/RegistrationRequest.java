@@ -56,12 +56,8 @@ public class RegistrationRequest {
 
     @Data
     public static class DocumentRequest {
-        @NotBlank(message = "Document Type is required")
         private String docType;
-
-        @NotBlank(message = "File content is required")
         private String base64Content;
-
         private String fileName;
     }
 

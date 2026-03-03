@@ -1,0 +1,29 @@
+﻿mysql : mysql: [Warning] Using a 
+password on the command line interface 
+can be insecure.
+At line:1 char:1
++ mysql -u root -pSaha@93470 -e "USE 
+ride_sharing_db; SELECT email, pas ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpeci 
+   fied: (mysql: [Warning...an be ins  
+  ecure.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCo 
+   mmandError
+ 
+email	password_hash	is_first_login	temp_password_hash
+pullemhemalatha@gmail.com	$2a$10$u.fgIb/AsB8661v0hSC7g.wzcbxspksHpJECukAdnJ00j8DW4iFfK	\0	NULL
+test.passenger@example.com	$2a$10$x09r5FR29skpTjVPIHKRYOWbk9s0xkwAxaar1WyZGKcZ9JvBR/GJW		NULL
+test.driver@example.com	$2a$10$x09r5FR29skpTjVPIHKRYOWbk9s0xkwAxaar1WyZGKcZ9JvBR/GJW		NULL
+pullemsahasthra@gmail.com	$2a$10$x09r5FR29skpTjVPIHKRYOWbk9s0xkwAxaar1WyZGKcZ9JvBR/GJW	\0	NULL
+test.passenger2@example.com	$2a$10$x09r5FR29skpTjVPIHKRYOWbk9s0xkwAxaar1WyZGKcZ9JvBR/GJW		NULL
+test3.user@example.com	$2a$10$x09r5FR29skpTjVPIHKRYOWbk9s0xkwAxaar1WyZGKcZ9JvBR/GJW		NULL
+test.nopass@example.com	$2a$10$x09r5FR29skpTjVPIHKRYOWbk9s0xkwAxaar1WyZGKcZ9JvBR/GJW		NULL
+pushpagolla1@gmail.com	$2a$10$608D7iILG9UPz.kU/iM5zOM8i9BW8o36/rV9oVFQ4/tK3m/2zEM1.	\0	NULL
+admin@example.com	$2a$10$oaxdulXT4VdMVsEpx/KeVuBw.kgusLdzsDw3Mb42X9AnokwFNkjL6		NULL
+id	source_city	destination_city	status	available_seats
+1			CREATED	2
+2			CREATED	3
+3			CREATED	4
+4	Hyderabad	Andhra Pradesh	CREATED	4

@@ -7,6 +7,7 @@ import {
 } from 'react-icons/fa';
 import axios from 'axios';
 import { authService } from '../../services/api';
+import { useToast } from '../../context/ToastContext';
 
 const MultiStepForm = () => {
     const navigate = useNavigate();
@@ -17,6 +18,7 @@ const MultiStepForm = () => {
     const [validationErrors, setValidationErrors] = useState({});
 
     const [showSuccessModal, setShowSuccessModal] = useState(false);
+    const { showToast } = useToast();
 
     // Form State
     const [formData, setFormData] = useState({
@@ -59,8 +61,7 @@ const MultiStepForm = () => {
     const steps = [
         { id: 1, title: 'Personal', subtitle: 'Identify yourself', icon: <FaUser /> },
         { id: 2, title: 'Address', subtitle: 'Where do you live?', icon: <FaMapMarkerAlt /> },
-        { id: 3, title: 'Education', subtitle: 'Academic history', icon: <FaGraduationCap /> },
-        { id: 4, title: 'Verify', subtitle: 'Identity Proof', icon: <FaFileUpload /> }
+        { id: 3, title: 'Education', subtitle: 'Academic history', icon: <FaGraduationCap /> }
     ];
 
     // Handle File Upload & Convert to Base64
@@ -69,7 +70,7 @@ const MultiStepForm = () => {
         if (file) {
             // Efficiency: Check file size (max 5MB)
             if (file.size > 5 * 1024 * 1024) {
-                alert("File is too large. Maximum size is 5MB.");
+                showToast("File is too large. Maximum size is 5MB.", 'error');
                 return;
             }
 
@@ -89,7 +90,7 @@ const MultiStepForm = () => {
                 }
             } catch (err) {
                 console.error("File upload error:", err);
-                alert("Error processing file upload");
+                showToast("Error processing file upload", 'error');
             }
         }
     };
@@ -106,38 +107,20 @@ const MultiStepForm = () => {
     const validateFinal = () => {
         const errors = {};
 
-        // Step 1
-        // Step 1
+        // Step 1: Personal (Essential)
         if (!formData.firstName) errors.firstName = "First Name is required";
         if (!formData.lastName) errors.lastName = "Last Name is required";
         if (!formData.email) errors.email = "Email is required";
-        // Password validation removed
         if (!formData.phone) errors.phone = "Phone is required";
 
-        // Step 2
+        // Step 2: Address (Essential)
         if (!formData.address) errors.address = "Address is required";
         if (!formData.city) errors.city = "City is required";
-        if (!formData.state) errors.state = "State is required";
-        if (!formData.country) errors.country = "Country is required";
         if (!formData.pincode) errors.pincode = "Pincode is required";
+        if (!formData.state) errors.state = "State is required";
 
-        // Step 3 - Education (Basic check that at least one field is filled or all? User said "Add Education Details", implies mandatory?)
-        // Let's make fields mandatory for a "Corporate" feel
-        if (!formData.school10th) errors.school10th = "School Name is required";
-        if (!formData.year10th) errors.year10th = "Passing Year is required";
-        if (!formData.percentage10th) errors.percentage10th = "Percentage is required";
-
-        if (!formData.college12th) errors.college12th = "College Name is required";
-        if (!formData.year12th) errors.year12th = "Passing Year is required";
-        if (!formData.percentage12th) errors.percentage12th = "Percentage is required";
-
-        if (!formData.gradCollege) errors.gradCollege = "College Name is required";
-        if (!formData.gradYear) errors.gradYear = "Passing Year is required";
-        if (!formData.gradPercentage) errors.gradPercentage = "Percentage is required";
-
-        // Step 4
-        const hasAadhaar = formData.documents.some(d => d.docType === 'AADHAAR');
-        if (!hasAadhaar) errors.documents = "Aadhaar/PAN Card upload is required";
+        // Step 3: Education (Optional - as per user request to validate only required fields)
+        // No strict validation here, user can skip if they want.
 
         return errors;
     };
@@ -152,16 +135,12 @@ const MultiStepForm = () => {
         const errors = validateFinal();
         if (Object.keys(errors).length > 0) {
             setValidationErrors(errors);
-            // Auto navigate to the first step with error? Or just show global error?
-            // Let's show a global error message and let user find the red fields.
-            // Also if error is in previous step, user might not see it. 
-            // Better to jump to the first step with error.
+
+            // Jump to the first step with an error
             if (errors.firstName || errors.lastName || errors.email || errors.phone) setStep(1);
             else if (errors.address || errors.city || errors.pincode) setStep(2);
-            else if (errors.school10th || errors.gradCollege) setStep(3);
-            else if (errors.documents) setStep(4);
 
-            setError("Please fill all required fields correctly.");
+            // Generic error message removed as requested (to avoid "Incomplete" popup feeling)
             return;
         }
 
@@ -322,7 +301,7 @@ const MultiStepForm = () => {
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                                                 <Input label="First Name" name="firstName" value={formData.firstName} onChange={handleChange} placeholder="First Name" error={validationErrors.firstName} />
                                                 <Input label="Last Name" name="lastName" value={formData.lastName} onChange={handleChange} placeholder="Last Name" error={validationErrors.lastName} />
-                                                <Input label="Email Address" type="email" name="email" value={formData.email} onChange={handleChange} placeholder="name@company.com" colSpan={2} error={validationErrors.email} />
+                                                <Input label="Email Address" type="email" name="email" value={formData.email} onChange={handleChange} placeholder="name@company.com" colSpan={2} error={validationErrors.email} autoComplete="email" />
                                                 {/* Password field removed */}
                                                 <Input label="Phone Number" name="phone" value={formData.phone} onChange={handleChange} placeholder="+1 (555) 000-0000" error={validationErrors.phone} />
                                                 <Input label="Date of Birth" type="date" name="dob" value={formData.dob} onChange={handleChange} />
@@ -367,47 +346,7 @@ const MultiStepForm = () => {
                                             </div>
                                         )}
 
-                                        {/* --- STEP 4: DOCUMENTS --- */}
-                                        {step === 4 && (
-                                            <div className="space-y-6">
-                                                <div className="flex items-center gap-3 mb-2 p-4 bg-blue-50 rounded-xl border border-blue-100">
-                                                    <FaIdCard className="text-blue-600 text-xl" />
-                                                    <div>
-                                                        <h4 className="font-bold text-slate-800 text-sm">Identity Verification</h4>
-                                                        <p className="text-xs text-slate-500">Please upload a valid government ID (Aadhaar, PAN, etc.)</p>
-                                                    </div>
-                                                </div>
-
-                                                {/* File Upload Card - Aadhaar */}
-                                                <div className={`relative group border-2 border-dashed rounded-2xl p-6 transition-all cursor-pointer bg-slate-50/50 flex flex-col items-center justify-center text-center gap-3 ${validationErrors.documents ? 'border-red-300 bg-red-50/10' : 'border-slate-300 hover:border-blue-500 hover:bg-blue-50/10'
-                                                    }`}>
-                                                    <input type="file" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20" onChange={(e) => handleFileChange(e, 'AADHAAR')} />
-
-                                                    <div className={`w-14 h-14 rounded-full flex items-center justify-center transition-colors shadow-sm ${formData.documents.find(d => d.docType === 'AADHAAR')
-                                                        ? 'bg-green-100 text-green-600'
-                                                        : 'bg-white text-slate-400 group-hover:text-blue-500 group-hover:shadow'
-                                                        }`}>
-                                                        {formData.documents.find(d => d.docType === 'AADHAAR') ? <FaCheck className="text-xl" /> : <FaFileUpload className="text-xl" />}
-                                                    </div>
-
-                                                    <div>
-                                                        <h5 className="text-sm font-bold text-slate-700 group-hover:text-blue-700 transition-colors">
-                                                            {formData.documents.find(d => d.docType === 'AADHAAR') ? 'Document Uploaded' : 'Upload Aadhaar / PAN Card'}
-                                                        </h5>
-                                                        <p className="text-xs text-slate-400 mt-1 max-w-xs mx-auto">
-                                                            {formData.documents.find(d => d.docType === 'AADHAAR')
-                                                                ? <span className="text-green-600 font-medium">{formData.documents.find(d => d.docType === 'AADHAAR').fileName}</span>
-                                                                : "Click to select a file (PDF, JPG, PNG)"}
-                                                        </p>
-                                                    </div>
-                                                </div>
-
-                                                {validationErrors.documents && (
-                                                    <p className="text-xs text-red-500 font-bold text-center">{validationErrors.documents}</p>
-                                                )}
-
-                                            </div>
-                                        )}
+                                        {/* --- STEP 4 - REMOVED --- */}
                                     </motion.div>
                                 </AnimatePresence>
                             </form>
@@ -444,13 +383,14 @@ const MultiStepForm = () => {
 };
 
 // UI Components
-const Input = ({ label, type = "text", name, value, onChange, placeholder, colSpan = 1, error, className }) => (
+const Input = ({ label, type = "text", name, value, onChange, placeholder, colSpan = 1, error, className, autoComplete }) => (
     <div className={`w-full ${colSpan === 2 ? 'md:col-span-2' : ''} ${className}`}>
         <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wide opacity-80">{label}</label>
         <input
             type={type}
             name={name}
             value={value}
+            autoComplete={autoComplete}
             onChange={onChange}
             className={`w-full bg-slate-50 border ${error ? 'border-red-300 focus:ring-red-200' : 'border-slate-200 focus:ring-blue-100 focus:border-blue-500'} text-slate-800 rounded-xl px-4 py-3 text-sm font-medium focus:bg-white focus:ring-4 outline-none transition-all placeholder-slate-400`}
             placeholder={placeholder}

@@ -1,0 +1,4 @@
+﻿id	address	city	country	dob	first_name	gender	last_name	phone	pincode	state	status
+2	NULL	NULL	NULL	NULL	John	NULL	Doe	1234567890	NULL	NULL	APPROVED
+3	NULL	NULL	NULL	NULL	Real	NULL	Tester	1234567890	NULL	NULL	APPROVED
+5	NULL	NULL	NULL	NULL	Sahasthra	NULL	Pullem	NULL	NULL	NULL	APPROVED

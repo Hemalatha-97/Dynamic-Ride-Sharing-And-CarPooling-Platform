@@ -30,6 +30,8 @@ public class UserController {
                 .map(user -> {
                     UserResponse response = UserResponse.builder()
                             .id(user.getId())
+                            .firstName(user.getFirstName())
+                            .lastName(user.getLastName())
                             .fullName(user.getFirstName() + " " + user.getLastName())
                             .email(user.getLoginCredential().getEmail())
                             .phone(user.getPhone())

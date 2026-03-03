@@ -1,6 +1,6 @@
 package com.rideshare.app.controller;
 
-import com.rideshare.app.dto.request.ApprovalActionRequest;
+import com.rideshare.app.dto.request.AdminApprovalRequest;
 import com.rideshare.app.dto.response.ApiResponse;
 import com.rideshare.app.dto.response.PendingApprovalResponse;
 import com.rideshare.app.service.AdminService;
@@ -46,7 +46,7 @@ public class AdminController {
 
     @PostMapping("/approve/{requestId}")
     public ResponseEntity<ApiResponse> processApproval(@PathVariable(name = "requestId") Long requestId,
-            @RequestBody ApprovalActionRequest request) {
+            @RequestBody AdminApprovalRequest request) {
         try {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
             String adminEmail = authentication.getName();

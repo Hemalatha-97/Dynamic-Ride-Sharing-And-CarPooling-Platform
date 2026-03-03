@@ -43,7 +43,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
                     SecurityContextHolder.getContext().setAuthentication(authentication);
-                    System.out.println("DEBUG_FILTER: SecurityContext set for " + username);
+                    System.out.println("DEBUG_FILTER: SecurityContext set for " + username + " with authorities: "
+                            + userDetails.getAuthorities());
                 } else {
                     System.out.println("DEBUG_FILTER: JWT validation failed");
                 }

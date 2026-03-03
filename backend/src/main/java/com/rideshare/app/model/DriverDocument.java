@@ -5,6 +5,7 @@ import lombok.Data;
 // removed unused import
 import lombok.NoArgsConstructor;
 import lombok.ToString;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "driver_profile_documents")
@@ -18,6 +19,7 @@ public class DriverDocument {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "driver_id")
     @ToString.Exclude
+    @JsonIgnore
     private Driver driver;
 
     @Column(name = "doc_type")

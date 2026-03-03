@@ -29,13 +29,45 @@ public class Booking {
     @Column(nullable = false)
     private Integer seatsBooked;
 
-    @Column(nullable = false)
+    @Column(name = "amount", nullable = false)
+    private Double amount;
+
+    @Column(name = "total_amount", nullable = false)
     private Double totalAmount;
+
+    private String pickupLocation;
+    private String dropLocation;
 
     private LocalDateTime bookingTime;
 
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
+    @Enumerated(EnumType.STRING)
+    private BookingStatus status = BookingStatus.PENDING_APPROVAL;
+
+    @Column(nullable = false)
+    private String paymentStatus = "PENDING";
+
+    @Column(nullable = false)
+    private String paymentMode;
+
+    private String transactionId;
+
     @PrePersist
     protected void onCreate() {
-        bookingTime = LocalDateTime.now();
+        if (bookingTime == null) {
+            bookingTime = LocalDateTime.now();
+        }
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.updatedAt = LocalDateTime.now();
     }
 }

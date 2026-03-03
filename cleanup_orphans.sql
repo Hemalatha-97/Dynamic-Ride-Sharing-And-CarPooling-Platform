@@ -6,7 +6,7 @@ START TRANSACTION;
 -- Safe to delete if they have no User or Driver profile attached.
 DELETE lc FROM login_credentials lc
 LEFT JOIN users u ON lc.id = u.id
-LEFT JOIN drivers d ON lc.id = d.id
+LEFT JOIN driver_profiles d ON lc.id = d.credential_id
 WHERE u.id IS NULL AND d.id IS NULL
   AND lc.email != 'pullemhemalatha@gmail.com'; -- Protect Admin just in case
 

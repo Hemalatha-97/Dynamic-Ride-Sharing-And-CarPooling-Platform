@@ -1,0 +1,17 @@
+﻿id	booking_time	seats_booked	amount	ride_id	user_id	drop_location	pickup_location	status	created_at	payment_status	updated_at	payment_mode	transaction_id	total_amount
+1	2026-02-22 14:12:16.593635	1	2115.86	4	4	NULL	NULL	COMPLETED	NULL	PAID	2026-02-28 11:23:18.211668	CASH	NULL	0
+2	2026-02-22 15:01:41.368111	2	400	5	4	Colaba, A Ward, Maharashtra, India	Janakpuri West, Shivaji Marg, Patel Nagar, Delhi, India	COMPLETED	NULL	PAID	2026-02-28 11:23:18.319729	CASH	NULL	0
+3	2026-02-22 15:17:40.588098	1	200	6	4	Bandra West, Mumbai, Maharashtra, India	Dwarka (Blue Line), ?????????? ?????? ???? ???? ?????, Dwarka, Delhi, India	CANCELLED	NULL	NOT_PAID	2026-03-01 06:12:31.743751	CASH	NULL	0
+4	2026-02-22 15:34:17.446230	2	400	6	4	Bandra West, Mumbai, Maharashtra, India	Dwarka (Blue Line), ?????????? ?????? ???? ???? ?????, Dwarka, Delhi, India	CANCELLED	NULL	NOT_PAID	2026-03-01 06:12:41.371693	CASH	NULL	0
+5	2026-02-22 15:41:24.655410	1	200	6	4	Bandra West, Mumbai, Maharashtra, India	Dwarka (Blue Line), ?????????? ?????? ???? ???? ?????, Dwarka, Delhi, India	REJECTED_BY_DRIVER	NULL	NOT_PAID	2026-03-01 14:10:00.599209	CASH	NULL	0
+6	2026-02-22 15:42:01.908827	1	200	6	4	Bandra West, Mumbai, Maharashtra, India	Dwarka (Blue Line), ?????????? ?????? ???? ???? ?????, Dwarka, Delhi, India	REJECTED_BY_DRIVER	NULL	NOT_PAID	2026-03-01 14:10:12.247555	CASH	NULL	0
+7	2026-02-23 14:29:11.875975	2	900	7	4	Charminar mandal, Telangana, India	Kurnool, Andhra Pradesh, India	COMPLETED	NULL	PAID	2026-02-28 11:23:18.331906	CASH	NULL	0
+8	2026-02-23 14:51:59.189076	2	900	9	4	Charminar mandal, Telangana, India	Anantapuram, Andhra Pradesh, India	REJECTED_BY_DRIVER	NULL	NOT_PAID	2026-02-26 05:18:31.489092	CASH	NULL	0
+9	2026-02-24 13:48:00.002301	1	800	8	4	Charminar mandal, Telangana, India	Kurnool, Andhra Pradesh, India	COMPLETED	2026-02-24 13:48:00.002301	PAID	2026-02-28 11:23:18.345763	CASH	NULL	0
+10	2026-02-26 05:15:10.075230	1	800	8	4	Charminar mandal, Telangana, India	Ananthapuram, Andhra Pradesh, India	COMPLETED	2026-02-26 05:15:10.076259	PAID	2026-02-28 11:23:18.345763	CASH	NULL	0
+11	2026-02-26 10:17:28.231596	1	800	8	4	Charminar mandal, Telangana, India	Kurnool, Andhra Pradesh, India	COMPLETED	2026-02-26 10:17:28.231596	PAID	2026-02-28 11:23:18.345763	netbanking	NULL	0
+12	2026-02-26 13:49:31.851444	1	700	7	4	Charminar mandal, Telangana, India	Kurnool, Andhra Pradesh, India	COMPLETED	2026-02-26 13:49:31.851444	PAID	2026-02-28 11:23:18.332906	CASH	NULL	0
+13	2026-03-01 15:18:04.604565	1	150	11	4	Charminar mandal, Telangana, India	Kurnool, Andhra Pradesh, India	PENDING_DRIVER_APPROVAL	2026-03-01 15:18:04.604565	PENDING	2026-03-01 15:18:04.604565	CASH	NULL	150
+14	2026-03-02 06:09:30.199047	5	1100	12	6	Charminar mandal, Telangana, India	Kurnool, Andhra Pradesh, India	CANCELLED	2026-03-02 06:09:30.199047	PENDING	2026-03-02 06:28:48.334066	card	NULL	1100
+15	2026-03-02 06:10:07.726295	1	150	11	6	Charminar mandal, Telangana, India	Kurnool, Andhra Pradesh, India	PENDING_DRIVER_APPROVAL	2026-03-02 06:10:07.726295	PENDING	2026-03-02 06:10:07.726295	CASH	NULL	150
+16	2026-03-02 11:07:22.176732	1	150	11	6	Charminar mandal, Telangana, India	Kurnool, Andhra Pradesh, India	PENDING_DRIVER_APPROVAL	2026-03-02 11:07:22.176732	PENDING	2026-03-02 11:07:22.176732	CASH	NULL	150

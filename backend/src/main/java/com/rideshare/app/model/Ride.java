@@ -24,6 +24,10 @@ public class Ride {
     @JoinColumn(name = "driver_id", nullable = false)
     private Driver driver;
 
+    @ManyToOne
+    @JoinColumn(name = "vehicle_id")
+    private Vehicle vehicle;
+
     @Column(nullable = false)
     private String source;
 
@@ -47,6 +51,12 @@ public class Ride {
     @Column(nullable = false)
     private Double price;
 
+    @Column(nullable = false)
+    private Double basePrice;
+
+    @Column(nullable = false)
+    private Double farePricePerSeat;
+
     @Column(nullable = true)
     private Double distanceKm;
 
@@ -58,12 +68,12 @@ public class Ride {
 
     // ElementCollection ensures these are stored in a separate joined table
     // automatically
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "ride_pickup_locations", joinColumns = @JoinColumn(name = "ride_id"))
     @Column(name = "location")
     private List<String> pickupLocations = new ArrayList<>();
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "ride_drop_locations", joinColumns = @JoinColumn(name = "ride_id"))
     @Column(name = "location")
     private List<String> dropLocations = new ArrayList<>();

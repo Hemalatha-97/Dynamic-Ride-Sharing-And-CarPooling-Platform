@@ -2,6 +2,14 @@
 
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #310047;
+  --color-secondary: #4ECDC4;
+  --color-accent: #FF6B6B;
+  --color-primary-hover: #250036;
+  --color-secondary-hover: #3DBEB1;
+}
+
 body {
   font-family: 'Inter', sans-serif;
   background-color: #0f172a;
@@ -23,6 +31,39 @@ body {
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   }
 
+  /* Premium UI Extensions */
+  .shadow-soft {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  }
+
+  .shadow-premium {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  }
+
+  .rounded-premium {
+    border-radius: 1.5rem;
+    /* 24px */
+  }
+
+  .gradient-blue {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  }
+
+  .gradient-emerald {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  }
+
+  .gradient-indigo {
+    background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+  }
+
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+  }
+
   .bg-cyber {
     background-color: #0f172a;
     background-image:
@@ -31,5 +72,40 @@ body {
       radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
     background-size: cover;
     background-attachment: fixed;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #cbd5e1;
+  }
+
+  .custom-scrollbar-premium::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .custom-scrollbar-premium::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar-premium::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.2);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+  }
+
+  .custom-scrollbar-premium::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.4);
   }
 }

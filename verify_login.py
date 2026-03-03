@@ -13,8 +13,11 @@ def test_login(email, password):
     except Exception as e:
         print(f"Error: {e}")
 
-print("Testing Admin Login:")
+print("Testing Admin Login (pullemhemalatha@gmail.com):")
 test_login("pullemhemalatha@gmail.com", "Saha@93470")
 
-print("\nTesting Pending User Login (should show Forbidden/Account Disabled):")
-test_login("admin@example.com", "password") # I don't know the password but let's see if it hits the handler
+print("\nTesting Driver Login (pushpagolla1@gmail.com):")
+test_login("pushpagolla1@gmail.com", "Saha@93470")
+
+print("\nTesting User Login (pullemsahasthra@gmail.com):")
+test_login("pullemsahasthra@gmail.com", "Saha@93470")

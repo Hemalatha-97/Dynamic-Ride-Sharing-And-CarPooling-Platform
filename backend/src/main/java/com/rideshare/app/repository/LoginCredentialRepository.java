@@ -11,7 +11,6 @@ public interface LoginCredentialRepository extends JpaRepository<LoginCredential
     Optional<LoginCredential> findByEmail(String email);
 
     Boolean existsByEmail(String email);
-
     @org.springframework.transaction.annotation.Transactional
     void deleteByRole_NameNot(String roleName);
 

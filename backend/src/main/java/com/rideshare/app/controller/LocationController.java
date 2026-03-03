@@ -19,7 +19,7 @@ public class LocationController {
     }
 
     @GetMapping(value = "/search", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<String> search(@RequestParam String query) {
+    public ResponseEntity<String> search(@RequestParam(name = "query") String query) {
         String result = locationService.searchLocation(query);
         return ResponseEntity.ok(result);
     }

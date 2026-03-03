@@ -17,7 +17,10 @@ public class RideRequest {
     private Double distanceKm; // Optional, can be calculated on backend if missing
     private LocalDateTime departureTime;
     private Double price;
+    private Double basePrice;
+    private Double farePricePerSeat;
     private Integer seats;
+    private Long vehicleId;
     private List<String> pickupLocations; // Up to 4
     private List<String> dropLocations; // Up to 4
 }

@@ -46,7 +46,7 @@ public class DataInitializer {
                 }
 
                 // 2. Init Admin User
-                String adminEmail = "pullemhemalatha@gmail.com";
+                String adminEmail = "pullemsahasthra@gmail.com";
                 String adminPassword = "Saha@93470";
 
                 Role adminRole = roleRepository.findByName("ROLE_ADMIN").orElseThrow();
@@ -56,15 +56,16 @@ public class DataInitializer {
                         .orElseGet(() -> {
                             LoginCredential newCred = new LoginCredential();
                             newCred.setEmail(adminEmail);
+                            newCred.setRole(adminRole);
                             newCred.setFirstLogin(false);
+                            // Only set password for NEW account
+                            newCred.setPassword(passwordEncoder.encode(adminPassword));
                             return newCred;
                         });
 
-                // Always enforce correct password and role
-                credential.setPassword(passwordEncoder.encode(adminPassword));
-                credential.setRole(adminRole);
-                credential.setFirstLogin(false);
-
+                // For existing account, only update if fields are null/missing (safety)
+                if (credential.getRole() == null) credential.setRole(adminRole);
+                
                 LoginCredential savedCredential = loginCredentialRepository.save(credential);
 
                 // 2.2 Get or Create Admin Entity (Handles Orphan Records)
@@ -84,17 +85,14 @@ public class DataInitializer {
                 System.out.println("Admin account synced (Created/Updated) successfully: " + adminEmail);
 
                 // 3. Init Sample Users
-                // createSampleUser("user@example.com", "password", "John", "Doe",
-                // com.rideshare.app.model.ApprovalStatus.APPROVED);
-                // createSampleUser("pending_user@example.com", "password", "Jane", "Pending",
-                // com.rideshare.app.model.ApprovalStatus.PENDING);
+                createSampleUser("user@example.com", "password", "John", "Doe", com.rideshare.app.model.ApprovalStatus.APPROVED);
+                createSampleUser("tester@example.com", "password", "Real", "Tester", com.rideshare.app.model.ApprovalStatus.APPROVED);
+                createSampleUser("pullemhemalatha@gmail.com", "password", "Hemalatha", "Pullem", com.rideshare.app.model.ApprovalStatus.APPROVED);
+                createSampleUser("pullambhalaji@gmail.com", "password", "Balaji", "Pullam", com.rideshare.app.model.ApprovalStatus.APPROVED);
 
                 // 4. Init Sample Drivers
-                // createSampleDriver("driver@example.com", "password", "Max", "Driver",
-                // com.rideshare.app.model.ApprovalStatus.APPROVED);
-                // createSampleDriver("pending_driver@example.com", "password", "Alex",
-                // "Pending",
-                // com.rideshare.app.model.ApprovalStatus.PENDING);
+                createSampleDriver("driver@example.com", "password", "Max", "Driver", com.rideshare.app.model.ApprovalStatus.APPROVED);
+                createSampleDriver("pushpagolla1@gmail.com", "password", "Pushpa", "Golla", com.rideshare.app.model.ApprovalStatus.APPROVED);
 
                 return null;
             });

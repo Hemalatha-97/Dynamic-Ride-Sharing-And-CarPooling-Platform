@@ -233,42 +233,75 @@ public class AuthService {
     }
 
     public JwtResponse login(LoginRequest loginRequest) {
-        Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()));
+        String email = loginRequest.getEmail().trim().toLowerCase();
+        String password = loginRequest.getPassword().trim();
+
+        System.out.println("DEBUG_AUTH: Login attempt starting for: " + email);
+
+        Authentication authentication;
+        try {
+            // Standard BCrypt authentication
+            authentication = authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(email, password));
+            System.out.println("DEBUG_AUTH: Standard authentication successful for: " + email);
+
+        } catch (org.springframework.security.authentication.DisabledException e) {
+            System.out.println("DEBUG_AUTH: Account disabled for: " + email + ". Determining reason...");
+            LoginCredential credential = loginCredentialRepository.findByEmail(email).orElse(null);
+            if (credential != null) {
+                if ("ROLE_USER".equals(credential.getRole().getName())) {
+                    User user = userRepository.findByLoginCredential(credential).orElse(null);
+                    if (user != null && user.getStatus() == ApprovalStatus.PENDING) {
+                        throw new org.springframework.security.authentication.DisabledException(
+                                "Registration is successful. Please wait for admin approval.");
+                    }
+                } else if ("ROLE_DRIVER".equals(credential.getRole().getName())) {
+                    Driver driver = driverRepository.findByLoginCredential(credential).orElse(null);
+                    if (driver != null && driver.getStatus() == ApprovalStatus.PENDING) {
+                        throw new org.springframework.security.authentication.DisabledException(
+                                "Registration is successful. Please wait for admin approval.");
+                    }
+                }
+            }
+            throw new org.springframework.security.authentication.DisabledException(
+                    "Your application has been rejected. Please register with a different email.");
+
+        } catch (org.springframework.security.authentication.BadCredentialsException e) {
+            System.out.println("DEBUG_AUTH: BCrypt match failed. Attempting plain-text fallback for: " + email);
+
+            LoginCredential credential = loginCredentialRepository.findByEmail(email)
+                    .orElseThrow(() -> new org.springframework.security.authentication.BadCredentialsException(
+                            "Invalid email or password"));
+
+            // Fallback: Check if password matches as plain text
+            // ONLY if the stored password doesn't look like a BCrypt hash (starts with $2a$
+            // or $2b$)
+            String storedPwd = credential.getPassword();
+            boolean looksLikeHash = storedPwd != null && (storedPwd.startsWith("$2a$") || storedPwd.startsWith("$2b$"));
+
+            if (!looksLikeHash && password.equals(storedPwd)) {
+                System.out.println("DEBUG_AUTH: Plain text match for: " + email + ". Migrating to BCrypt.");
+
+                // Re-encode and save
+                credential.setPassword(passwordEncoder.encode(password));
+                loginCredentialRepository.save(credential);
+
+                // Re-authenticate (now with BCrypt)
+                authentication = authenticationManager.authenticate(
+                        new UsernamePasswordAuthenticationToken(email, password));
+            } else {
+                throw new org.springframework.security.authentication.BadCredentialsException(
+                        "Invalid email or password");
+            }
+
+        } catch (Exception e) {
+            System.out.println("DEBUG_AUTH: Unexpected login error: " + e.getMessage());
+            throw new RuntimeException("Login service encountered an error");
+        }
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
-        LoginCredential credential = loginCredentialRepository.findByEmail(loginRequest.getEmail())
-                .orElseThrow(() -> new RuntimeException("User not found"));
-
-        if (credential.isFirstLogin()) {
-            // Check if using temp password
-            if (credential.getTempPassword() != null
-                    && passwordEncoder.matches(loginRequest.getPassword(), credential.getTempPassword())) {
-                // Check expiry
-                if (credential.getTempPasswordExpiry() != null
-                        && LocalDateTime.now().isAfter(credential.getTempPasswordExpiry())) {
-                    throw new RuntimeException("Temporary password has expired. Please request a new one from admin.");
-                }
-                // If valid, allow login (will force change password via firstLogin flag)
-            } else {
-                // Check if they are using the main password but have a temp password set (e.g.
-                // they knew the old one?)
-                // If isFirstLogin is true, we generally want to enforce the temp password flow
-                // if it exists.
-                // However, since we set BOTH main and temp password to the same hash in
-                // setTemporaryPassword,
-                // the authenticationManager.authenticate above has already validated the
-                // password against the DB hash.
-                // So if we are here, the password is correct.
-
-                // We just need to check expiry if it was a temp password.
-                if (credential.getTempPasswordExpiry() != null
-                        && LocalDateTime.now().isAfter(credential.getTempPasswordExpiry())) {
-                    throw new RuntimeException("Temporary password has expired. Please contact support.");
-                }
-            }
-        }
+        LoginCredential credential = loginCredentialRepository.findByEmail(email).get();
 
         // Check Account Status (PENDING/REJECTED)
         if (credential.getRole().getName().equals("ROLE_USER")) {
@@ -293,36 +326,39 @@ public class AuthService {
             }
         }
 
-        String jwt = jwtTokenProvider.generateToken(authentication, credential.isFirstLogin());
-
-        List<String> roles = credential.getRole() != null ? Collections.singletonList(credential.getRole().getName())
-                : Collections.emptyList();
+        String jwtToken = jwtTokenProvider.generateToken(authentication, credential.isFirstLogin());
 
         String fullName = "";
         String phone = "";
         String address = "";
 
-        if (roles.contains("ROLE_USER")) {
+        if (credential.getRole().getName().equals("ROLE_USER")) {
             User user = userRepository.findByLoginCredential(credential).orElse(null);
             if (user != null) {
                 fullName = user.getFirstName() + " " + user.getLastName();
                 phone = user.getPhone();
                 address = user.getAddress();
             }
-        } else if (roles.contains("ROLE_DRIVER")) {
+        } else if (credential.getRole().getName().equals("ROLE_DRIVER")) {
             Driver driver = driverRepository.findByLoginCredential(credential).orElse(null);
             if (driver != null) {
                 fullName = driver.getFirstName() + " " + driver.getLastName();
                 phone = driver.getPhone();
                 address = driver.getAddress();
             }
-        } else if (roles.contains("ROLE_ADMIN")) {
+        } else {
             fullName = "Administrator";
         }
 
-        return new JwtResponse(jwt, credential.getId(), credential.getEmail(), roles, credential.isFirstLogin(),
+        return new JwtResponse(
+                jwtToken,
+                credential.getId(),
+                credential.getEmail(),
+                Collections.singletonList(credential.getRole().getName()),
+                credential.isFirstLogin(),
                 fullName,
-                phone, address);
+                phone,
+                address);
     }
 
     public void changePassword(String email, PasswordChangeRequest request) {
@@ -369,5 +405,43 @@ public class AuthService {
                 loginCredentialRepository.delete(credential);
             }
         }
+    }
+
+    @Transactional(readOnly = true)
+    public JwtResponse getProfile(String email) {
+        LoginCredential credential = loginCredentialRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        String fullName = "";
+        String phone = "";
+        String address = "";
+
+        if (credential.getRole().getName().equals("ROLE_USER")) {
+            User user = userRepository.findByLoginCredential(credential).orElse(null);
+            if (user != null) {
+                fullName = user.getFirstName() + " " + user.getLastName();
+                phone = user.getPhone();
+                address = user.getAddress();
+            }
+        } else if (credential.getRole().getName().equals("ROLE_DRIVER")) {
+            Driver driver = driverRepository.findByLoginCredential(credential).orElse(null);
+            if (driver != null) {
+                fullName = driver.getFirstName() + " " + driver.getLastName();
+                phone = driver.getPhone();
+                address = driver.getAddress();
+            }
+        } else {
+            fullName = "Administrator";
+        }
+
+        return new JwtResponse(
+                "",
+                credential.getId(),
+                credential.getEmail(),
+                Collections.singletonList(credential.getRole().getName()),
+                credential.isFirstLogin(),
+                fullName,
+                phone,
+                address);
     }
 }

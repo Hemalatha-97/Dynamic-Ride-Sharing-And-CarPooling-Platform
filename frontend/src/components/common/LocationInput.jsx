@@ -41,7 +41,7 @@ const LocationInput = ({
             } else {
                 setSuggestions([]);
             }
-        }, 1000); // 1 second debounce
+        }, 400); // 400ms debounce
 
         return () => clearTimeout(timer);
     }, [value]);

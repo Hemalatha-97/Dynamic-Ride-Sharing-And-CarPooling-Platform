@@ -2,6 +2,8 @@ package com.rideshare.app.security;
 
 import com.rideshare.app.model.LoginCredential;
 import com.rideshare.app.repository.LoginCredentialRepository;
+import com.rideshare.app.repository.UserRepository;
+import com.rideshare.app.repository.DriverRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -19,35 +21,42 @@ import java.util.List;
 public class CustomUserDetailsService implements UserDetailsService {
 
     private final LoginCredentialRepository loginCredentialRepository;
-    private final com.rideshare.app.repository.UserRepository userRepository;
-    private final com.rideshare.app.repository.DriverRepository driverRepository;
+    private final UserRepository userRepository;
+    private final DriverRepository driverRepository;
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+        System.out.println("DEBUG_AUTH: Loading user for authentication: " + email);
         LoginCredential credential = loginCredentialRepository.findByEmail(email)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + email));
+                .orElseThrow(() -> new UsernameNotFoundException("User not found: " + email));
 
-        // Check for approval status
+        boolean enabled = true;
         String roleName = credential.getRole().getName();
+
         if ("ROLE_USER".equals(roleName)) {
-            com.rideshare.app.model.User user = userRepository.findByLoginCredential(credential)
-                    .orElseThrow(() -> new UsernameNotFoundException("User profile not found"));
-            if (user.getStatus() != com.rideshare.app.model.ApprovalStatus.APPROVED) {
-                throw new org.springframework.security.authentication.DisabledException(
-                        "Account is not approved yet. Please wait for admin approval.");
+            com.rideshare.app.model.User user = userRepository.findByLoginCredential(credential).orElse(null);
+            if (user != null) {
+                enabled = (user.getStatus() == com.rideshare.app.model.ApprovalStatus.APPROVED);
             }
         } else if ("ROLE_DRIVER".equals(roleName)) {
-            com.rideshare.app.model.Driver driver = driverRepository.findByLoginCredential(credential)
-                    .orElseThrow(() -> new UsernameNotFoundException("Driver profile not found"));
-            if (driver.getStatus() != com.rideshare.app.model.ApprovalStatus.APPROVED) {
-                throw new org.springframework.security.authentication.DisabledException(
-                        "Account is not approved yet. Please wait for admin approval.");
+            com.rideshare.app.model.Driver driver = driverRepository.findByLoginCredential(credential).orElse(null);
+            if (driver != null) {
+                enabled = (driver.getStatus() == com.rideshare.app.model.ApprovalStatus.APPROVED);
             }
         }
 
         List<GrantedAuthority> authorities = Collections.singletonList(
-                new SimpleGrantedAuthority(credential.getRole().getName()));
+                new SimpleGrantedAuthority(roleName));
 
-        return new User(credential.getEmail(), credential.getPassword(), authorities);
+        // Return User with standard flags. 'enabled' will cause Spring Security to
+        // throw DisabledException if false.
+        return new User(
+                credential.getEmail(),
+                credential.getPassword(),
+                enabled, // enabled
+                true, // accountNonExpired
+                true, // credentialsNonExpired
+                true, // accountNonLocked
+                authorities);
     }
 }

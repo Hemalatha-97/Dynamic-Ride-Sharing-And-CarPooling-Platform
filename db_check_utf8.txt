@@ -1,0 +1,4 @@
+﻿email	role_id	password_hash
+pullemhemalatha@gmail.com	3	$2a$10$u.fgIb/AsB8661v0hSC7g.wzcbxspksHpJECukAdnJ00j8DW4iFfK
+pullemsahasthra@gmail.com	1	$2a$10$u.fgIb/AsB8661v0hSC7g.wzcbxspksHpJECukAdnJ00j8DW4iFfK
+pushpagolla1@gmail.com	2	$2a$10$u.fgIb/AsB8661v0hSC7g.wzcbxspksHpJECukAdnJ00j8DW4iFfK

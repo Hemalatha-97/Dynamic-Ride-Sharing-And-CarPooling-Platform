@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import { FaArrowRight, FaCheck } from 'react-icons/fa';
-import { rideService } from '../../services/api';
+import { rideService, vehicleService, driverService } from '../../services/api';
 import { RideStep1, RideStep2, RideStep3 } from '../../components/driver/RideSteps';
 import { useNavigate } from 'react-router-dom';
 import StatusModal from '../../components/common/StatusModal';
 import MapComponent from '../../components/common/MapComponent';
+import AddVehicleModal from '../../components/driver/AddVehicleModal';
 
 // Helper for Haversine distance calculation (fallback)
 const calculateHaversineDistance = (lat1, lon1, lat2, lon2) => {
@@ -16,7 +18,9 @@ const calculateHaversineDistance = (lat1, lon1, lat2, lon2) => {
         Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
         Math.sin(dLon / 2) * Math.sin(dLon / 2);
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    return Math.round(R * c * 100) / 100;
+    const distance = R * c;
+    // Apply road circuitry factor (standard 1.35x heuristic for real-world road distance)
+    return Math.round(distance * 1.35 * 100) / 100;
 };
 
 const PostRide = () => {
@@ -24,6 +28,12 @@ const PostRide = () => {
     const [rideStep, setRideStep] = useState(1);
     const [loading, setLoading] = useState(false);
     const [modal, setModal] = useState({ isOpen: false, type: 'success', title: '', message: '' });
+    const [vehicles, setVehicles] = useState([]);
+    const [driverProfile, setDriverProfile] = useState(null);
+    const [isAddVehicleModalOpen, setIsAddVehicleModalOpen] = useState(false);
+    const [isFetching, setIsFetching] = useState(false);
+
+    const [errors, setErrors] = useState({});
 
     const [rideData, setRideData] = useState({
         source: '',
@@ -41,33 +51,139 @@ const PostRide = () => {
         seats: '',
         pickupLocations: ['', '', '', ''],
         dropLocations: ['', '', '', ''],
-        distanceKm: null
+        pickupCoords: [null, null, null, null],
+        dropCoords: [null, null, null, null],
+        distanceKm: null,
+        rideDate: '',
+        rideTime: '',
+        basePrice: '',
+        farePricePerSeat: '',
+        vehicleId: ''
     });
+
+    const fetchVehicles = async () => {
+        setIsFetching(true);
+        try {
+            console.log("Fetching driver profile & vehicles...");
+            // Single efficient call to get everything
+            const response = await driverService.getProfile();
+            if (response.data && response.data.success) {
+                const profileData = response.data.data;
+                setDriverProfile(profileData);
+                const vehicleList = profileData.vehicles || [];
+                setVehicles(vehicleList);
+                console.log("Profile & vehicles loaded:", vehicleList.length);
+
+                // Auto-select if only one vehicle exists and none selected
+                if (vehicleList.length === 1 && !rideData.vehicleId) {
+                    setRideData(prev => ({ ...prev, vehicleId: vehicleList[0].id }));
+                }
+            }
+        } catch (err) {
+            console.error("Failed to fetch vehicles from profile", err);
+        } finally {
+            setIsFetching(false);
+        }
+    };
+
+    React.useEffect(() => {
+        fetchVehicles();
+    }, []);
+
+    // Re-fetch when entering Step 3 to ensure data is fresh
+    React.useEffect(() => {
+        if (rideStep === 3) {
+            fetchVehicles();
+        }
+    }, [rideStep]);
 
     const totalEarnings = (rideData.price && rideData.seats) ? (rideData.price * rideData.seats) : 0;
 
     const handleRideChange = (e) => {
-        setRideData({ ...rideData, [e.target.name]: e.target.value });
+        const { name, value } = e.target;
+        setRideData({ ...rideData, [name]: value });
+        // Clear error when user types
+        if (errors[name]) {
+            setErrors(prev => {
+                const newErrors = { ...prev };
+                delete newErrors[name];
+                return newErrors;
+            });
+        }
     };
 
-    const isStep1Valid = () =>
-        rideData.source.trim() !== '' &&
-        rideData.sourceCity.trim() !== '' &&
-        rideData.destination.trim() !== '' &&
-        rideData.destinationCity.trim() !== '' &&
-        rideData.sourceLat !== null &&
-        rideData.destLat !== null;
+    const validateStep1 = () => {
+        const newErrors = {};
+        if (!rideData.sourceCity.trim()) newErrors.sourceCity = "Source city is required";
+        if (!rideData.destinationCity.trim()) newErrors.destinationCity = "Destination city is required";
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
 
-    const isStep3Valid = () => rideData.departureTime !== '' && rideData.price > 0 && rideData.seats > 0;
+    const isStep1Valid = () => {
+        return rideData.sourceCity.trim() !== '' && rideData.destinationCity.trim() !== '';
+    };
+
+    const validateStep3 = () => {
+        const newErrors = {};
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        if (!rideData.rideDate) {
+            newErrors.rideDate = "Ride date is required";
+        } else {
+            const selectedDate = new Date(rideData.rideDate);
+            if (isNaN(selectedDate.getTime())) {
+                newErrors.rideDate = "Please enter a valid date";
+            } else if (selectedDate < today) {
+                newErrors.rideDate = "Date cannot be in the past";
+            }
+        }
+        if (!rideData.rideTime) newErrors.rideTime = "Ride time is required";
+        if (!rideData.vehicleId) newErrors.vehicleId = "Please select a vehicle";
+        if (!rideData.farePricePerSeat || rideData.farePricePerSeat <= 0) newErrors.farePricePerSeat = "Fare per seat is required";
+
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+
+    const isStep3Valid = () => {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const selectedDate = rideData.rideDate ? new Date(rideData.rideDate) : null;
+
+        return (
+            rideData.sourceCity.trim() !== '' &&
+            rideData.destinationCity.trim() !== '' &&
+            rideData.rideDate !== '' &&
+            selectedDate && !isNaN(selectedDate.getTime()) && selectedDate >= today &&
+            rideData.rideTime !== '' &&
+            rideData.vehicleId !== '' &&
+            rideData.farePricePerSeat > 0 &&
+            rideData.seats > 0
+        );
+    };
 
     const submitRide = async () => {
+        if (!validateStep3()) return;
         setLoading(true);
         try {
-            // Filter empty locations
+            // Combine date and time
+            const departureTime = `${rideData.rideDate}T${rideData.rideTime}`;
+
+            // Filter empty locations and set first pickup/drop as source/destination
+            const activePickups = rideData.pickupLocations.filter(l => l.trim() !== '');
+            const activeDrops = rideData.dropLocations.filter(l => l.trim() !== '');
+
             const payload = {
                 ...rideData,
-                pickupLocations: rideData.pickupLocations.filter(l => l.trim() !== ''),
-                dropLocations: rideData.dropLocations.filter(l => l.trim() !== '')
+                departureTime,
+                source: activePickups[0] || rideData.sourceCity,
+                destination: activeDrops[0] || rideData.destinationCity,
+                pickupLocations: activePickups,
+                dropLocations: activeDrops,
+                // price is still needed for backwards compatibility or legacy displays
+                price: parseFloat(rideData.basePrice || 0) + (parseFloat(rideData.farePricePerSeat || 0) * parseInt(rideData.seats || 0))
             };
 
             await rideService.createRide(payload);
@@ -76,7 +192,7 @@ const PostRide = () => {
                 isOpen: true,
                 type: 'success',
                 title: 'Ride Posted!',
-                message: `Your ride has been published. Total Distance: ${rideData.distanceKm} km, Price per Seat: ₹${rideData.price}. Total Potential Earnings: ₹${totalEarnings}`,
+                message: `Your ride has been published. Total Distance: ${rideData.distanceKm} km, Base Price: ₹${rideData.basePrice}, Fare per Seat: ₹${rideData.farePricePerSeat}.`,
                 onAction: () => navigate('/driver/rides'),
                 actionLabel: 'View My Rides'
             });
@@ -95,68 +211,42 @@ const PostRide = () => {
         }
     };
 
-    // Calculate fare when coordinates change
+    // Calculate distance and suggested fare when coordinates change
     React.useEffect(() => {
-        const calculateFare = async () => {
-            if (rideData.sourceLat && rideData.sourceLng && rideData.destLat && rideData.destLng) {
-                // UI feedback: Immediate frontend distance calculation
+        const calculateDistanceAndFare = async () => {
+            const start = rideData.sourceLat && rideData.sourceLng ? { lat: rideData.sourceLat, lon: rideData.sourceLng } : null;
+            const end = rideData.destLat && rideData.destLng ? { lat: rideData.destLat, lon: rideData.destLng } : null;
+
+            if (start && end) {
+                // 1. Calculate fallback distance (immediate)
                 const fallbackDist = calculateHaversineDistance(
-                    rideData.sourceLat, rideData.sourceLng,
-                    rideData.destLat, rideData.destLng
+                    start.lat, start.lon,
+                    end.lat, end.lon
                 );
 
                 setRideData(prev => ({ ...prev, distanceKm: fallbackDist }));
 
+                // 2. Fetch official calculation from backend
                 try {
-                    const response = await rideService.calculateFare(
-                        rideData.sourceLat,
-                        rideData.sourceLng,
-                        rideData.destLat,
-                        rideData.destLng
-                    );
-
+                    const response = await rideService.calculateFare(start.lat, start.lon, end.lat, end.lon);
                     if (response.data) {
-                        const totalFare = response.data.price;
-                        const seats = parseInt(rideData.seats) || 1;
-                        const recommendedPrice = Math.ceil(totalFare / seats);
-
+                        const { distanceKm, price, pricePerKm } = response.data;
                         setRideData(prev => ({
                             ...prev,
-                            distanceKm: response.data.distanceKm || fallbackDist,
-                            pricePerKm: response.data.pricePerKm,
-                            totalFare: totalFare,
-                            // Only set price if it's currently empty, 0, or matches the previously calculated recommended price
-                            // This allows manual overrides to persist.
-                            price: (!prev.price || prev.price === 0) ? recommendedPrice : prev.price
+                            distanceKm: distanceKm || fallbackDist,
+                            pricePerKm: pricePerKm,
+                            // If user hasn't manually set a fare yet, provide the recommendation
+                            farePricePerSeat: prev.farePricePerSeat ? prev.farePricePerSeat : Math.round(price / (prev.seats || 1)),
+                            basePrice: prev.basePrice || 0
                         }));
                     }
-                } catch (error) {
-                    console.error("Error calculating fare", error);
-                    const defaultRate = 12; // Matching backend default
-                    const estimatedTotal = fallbackDist * defaultRate;
-                    const recommendedPrice = Math.ceil(estimatedTotal / (parseInt(rideData.seats) || 1));
-
-                    setRideData(prev => ({
-                        ...prev,
-                        totalFare: estimatedTotal,
-                        pricePerKm: defaultRate,
-                        price: (!prev.price || prev.price === 0) ? recommendedPrice : prev.price
-                    }));
+                } catch (err) {
+                    console.error("Fare calculation failed", err);
                 }
             }
         };
-        calculateFare();
+        calculateDistanceAndFare();
     }, [rideData.sourceLat, rideData.sourceLng, rideData.destLat, rideData.destLng]);
-
-    // Recalculate price recommendation when seats change
-    React.useEffect(() => {
-        if (rideData.totalFare && rideData.seats) {
-            const seats = parseInt(rideData.seats) || 1;
-            const recommendedPrice = Math.ceil(rideData.totalFare / seats);
-            // Updating price when seats change for help, but user can edit it
-            setRideData(prev => ({ ...prev, price: recommendedPrice }));
-        }
-    }, [rideData.seats]);
 
     return (
         <div className="max-w-3xl mx-auto space-y-6 pb-20"> {/* pb-20 ensures space for footer on mobile if we make it sticky */}
@@ -194,6 +284,7 @@ const PostRide = () => {
                             formData={rideData}
                             handleChange={handleRideChange}
                             setFormData={setRideData}
+                            errors={errors}
                         />
                     )}
                     {rideStep === 2 && (
@@ -203,10 +294,79 @@ const PostRide = () => {
                         />
                     )}
                     {rideStep === 3 && (
-                        <RideStep3
-                            formData={rideData}
-                            handleChange={handleRideChange}
-                        />
+                        <div className="space-y-6">
+                            <RideStep3
+                                formData={rideData}
+                                handleChange={handleRideChange}
+                                setFormData={setRideData}
+                                vehicles={vehicles}
+                                errors={errors}
+                            />
+
+                            {/* Enhanced Fallback Actions */}
+                            {vehicles.length === 0 && !isFetching && (
+                                <div className="space-y-4 animate-fadeIn">
+                                    {driverProfile?.vehicleDetails && driverProfile.vehicleDetails !== 'Pending' && (
+                                        <div className="p-8 bg-blue-50 border-2 border-dashed border-blue-200 rounded-[2.5rem] flex flex-col items-center gap-4 text-center transform hover:scale-[1.01] transition-all">
+                                            <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl">
+                                                <FaCheck className="opacity-50" />
+                                            </div>
+                                            <div>
+                                                <p className="text-lg font-black text-blue-900 leading-tight">Fast Link Your Vehicle</p>
+                                                <p className="text-sm text-blue-700 mt-2 font-medium">
+                                                    We found "{driverProfile.vehicleDetails}" in your account. <br />
+                                                    Click below to activate it for this ride instantly.
+                                                </p>
+                                            </div>
+                                            <button
+                                                onClick={async () => {
+                                                    setLoading(true);
+                                                    try {
+                                                        await vehicleService.addVehicle({
+                                                            type: 'Car',
+                                                            model: driverProfile.vehicleDetails,
+                                                            number: 'REG-LINK'
+                                                        });
+                                                        await fetchVehicles();
+                                                    } catch (err) {
+                                                        console.error("Quick link failed", err);
+                                                    } finally {
+                                                        setLoading(false);
+                                                    }
+                                                }}
+                                                className="px-8 py-3 bg-blue-600 text-white text-xs font-black uppercase tracking-widest rounded-2xl hover:bg-blue-700 transition shadow-xl shadow-blue-200 active:scale-95"
+                                            >
+                                                Activate & Use "{driverProfile.vehicleDetails}"
+                                            </button>
+                                        </div>
+                                    )}
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <button
+                                            onClick={() => setIsAddVehicleModalOpen(true)}
+                                            className="p-6 bg-slate-50 border-2 border-dashed border-slate-200 rounded-[2rem] flex flex-col items-center gap-2 hover:bg-slate-100 hover:border-slate-300 transition group"
+                                        >
+                                            <span className="text-2xl text-slate-400 group-hover:scale-110 transition">+</span>
+                                            <span className="text-xs font-black text-slate-600 uppercase tracking-widest">Add New Vehicle</span>
+                                        </button>
+                                        <button
+                                            onClick={fetchVehicles}
+                                            className="p-6 bg-slate-50 border-2 border-dashed border-slate-200 rounded-[2rem] flex flex-col items-center gap-2 hover:bg-slate-100 hover:border-slate-300 transition group"
+                                        >
+                                            <span className={`text-2xl text-slate-400 group-hover:rotate-180 transition-all duration-500 ${isFetching ? 'animate-spin' : ''}`}>↺</span>
+                                            <span className="text-xs font-black text-slate-600 uppercase tracking-widest">Refresh List</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {isFetching && (
+                                <div className="py-12 flex flex-col items-center gap-4 text-slate-400">
+                                    <div className="animate-spin rounded-full h-8 w-8 border-2 border-primary border-t-transparent"></div>
+                                    <p className="text-xs font-bold uppercase tracking-widest">Syncing your garage...</p>
+                                </div>
+                            )}
+                        </div>
                     )}
                 </div>
 
@@ -221,12 +381,14 @@ const PostRide = () => {
 
                     {rideStep < 3 ? (
                         <button
-                            onClick={() => setRideStep(rideStep + 1)}
-                            disabled={rideStep === 1 && !isStep1Valid()}
-                            className={`px-8 py-3 rounded-xl font-bold shadow-lg transition flex items-center gap-2 
-                                ${rideStep === 1 && !isStep1Valid()
-                                    ? 'bg-slate-200 text-slate-400 cursor-not-allowed shadow-none'
-                                    : 'bg-blue-600 text-white hover:bg-blue-700 shadow-blue-600/30'}`}
+                            onClick={() => {
+                                if (rideStep === 1) {
+                                    if (validateStep1()) setRideStep(2);
+                                } else {
+                                    setRideStep(rideStep + 1);
+                                }
+                            }}
+                            className="px-8 py-3 rounded-xl font-bold bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-600/30 transition flex items-center gap-2"
                         >
                             Next <FaArrowRight />
                         </button>
@@ -245,16 +407,28 @@ const PostRide = () => {
                 </div>
             </div>
 
-            {/* Status Modal */}
-            <StatusModal
-                isOpen={modal.isOpen}
-                type={modal.type}
-                title={modal.title}
-                message={modal.message}
-                actionLabel={modal.actionLabel}
-                onAction={modal.onAction}
-                onClose={() => setModal(prev => ({ ...prev, isOpen: false }))}
+            {/* Add Vehicle Modal */}
+            <AddVehicleModal
+                isOpen={isAddVehicleModalOpen}
+                onClose={() => setIsAddVehicleModalOpen(false)}
+                onSuccess={() => {
+                    fetchVehicles();
+                    setIsAddVehicleModalOpen(false);
+                }}
             />
+
+            <AnimatePresence>
+                {modal.isOpen && (
+                    <StatusModal
+                        type={modal.type}
+                        title={modal.title}
+                        message={modal.message}
+                        actionLabel={modal.actionLabel}
+                        onAction={modal.onAction || (() => setModal(prev => ({ ...prev, isOpen: false })))}
+                        onClose={() => setModal(prev => ({ ...prev, isOpen: false }))}
+                    />
+                )}
+            </AnimatePresence>
         </div>
     );
 };

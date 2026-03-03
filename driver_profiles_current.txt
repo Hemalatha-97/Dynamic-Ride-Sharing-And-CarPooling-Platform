@@ -1,0 +1,3 @@
+﻿credential_id	education_id	id	address	city	contact_number	country	dob	first_name	gender	house_number	last_name	license_number	phone	pincode	state	vehicle_details	status
+4	NULL	1	NULL	NULL	NULL	NULL	NULL	Max	NULL	NULL	Driver	LIC-1772453912346	0987654321	NULL	NULL	Toyota Prius - Blue	APPROVED
+8	NULL	2	NULL	NULL	NULL	NULL	NULL	NULL	NULL	NULL	NULL	NULL	NULL	NULL	NULL	NULL	APPROVED

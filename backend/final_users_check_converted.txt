@@ -1,0 +1,31 @@
+﻿mysql : mysql: [Warning] 
+Using a password on the 
+command line interface can 
+be insecure.
+At line:1 char:1
++ mysql -u root 
+-pSaha@93470 -e "USE 
+ride_sharing_db; SELECT 
+email, rol ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+    + CategoryInfo         
+     : NotSpecified: (mys  
+  ql: [Warning...an be i   
+ nsecure.:String) [], R    
+emoteException
+    + FullyQualifiedErrorI 
+   d : NativeCommandError
+ 
+email	role_id
+pullemhemalatha@gmail.com	3
+test.passenger@example.com	1
+test.driver@example.com	2
+pullemsahasthra@gmail.com	1
+test.passenger2@example.com	1
+test3.user@example.com	1
+test.nopass@example.com	1
+pushpagolla1@gmail.com	2
+admin@example.com	3
+23ata05284@gpcet.ac.in	1

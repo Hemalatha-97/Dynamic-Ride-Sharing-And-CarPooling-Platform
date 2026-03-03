@@ -2,6 +2,7 @@ package com.rideshare.app.service;
 
 import com.rideshare.app.dto.request.DriverUpdateRequest;
 import com.rideshare.app.dto.response.DriverResponse;
+import com.rideshare.app.dto.response.VehicleResponse;
 import com.rideshare.app.model.Driver;
 import com.rideshare.app.model.DriverDocument;
 import com.rideshare.app.model.LoginCredential;
@@ -21,6 +22,7 @@ public class DriverService {
     private final DriverRepository driverRepository;
     private final LoginCredentialRepository loginCredentialRepository;
     private final FileStorageService fileStorageService;
+    private final RideService rideService;
 
     @Transactional(readOnly = true)
     public DriverResponse getDriverProfile(String email) {
@@ -136,6 +138,20 @@ public class DriverService {
                                 com.rideshare.app.model.DriverDocument::getDocType,
                                 com.rideshare.app.model.DriverDocument::getFilePath))
                         : new java.util.HashMap<>())
+                .vehicles(driver.getVehicles() != null ? driver.getVehicles().stream()
+                        .map(v -> VehicleResponse.builder()
+                                .id(v.getId())
+                                .vehicleType(v.getVehicleType())
+                                .vehicleModel(v.getVehicleModel())
+                                .vehicleNumber(v.getVehicleNumber())
+                                .documents(v.getDocuments() != null ? v.getDocuments().stream().collect(
+                                        java.util.stream.Collectors.toMap(
+                                                com.rideshare.app.model.VehicleDocument::getDocType,
+                                                com.rideshare.app.model.VehicleDocument::getFilePath))
+                                        : new java.util.HashMap<>())
+                                .build())
+                        .collect(java.util.stream.Collectors.toList()) : new java.util.ArrayList<>())
+                .totalEarnings(rideService.calculateDriverEarnings(driver))
                 .build();
     }
 }

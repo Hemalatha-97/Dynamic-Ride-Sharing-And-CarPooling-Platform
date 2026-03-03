@@ -1,9 +1,9 @@
 package com.rideshare.app.controller;
 
+import com.rideshare.app.dto.response.ApiResponse;
 import com.rideshare.app.dto.request.RideRequest;
 import com.rideshare.app.dto.response.RideResponse;
 import com.rideshare.app.service.RideService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -32,9 +32,31 @@ public class RideController {
     }
 
     @GetMapping("/driver")
-    public ResponseEntity<List<RideResponse>> getDriverRides(
+    public ResponseEntity<ApiResponse> getDriverRides(
             @AuthenticationPrincipal UserDetails userDetails) {
-        return ResponseEntity.ok(rideService.getDriverRides(userDetails.getUsername()));
+        List<RideResponse> rides = rideService.getUpcomingDriverRides(userDetails.getUsername());
+        return ResponseEntity.ok(new ApiResponse(true, "Driver rides fetched", rides));
+    }
+
+    @GetMapping("/upcoming")
+    public ResponseEntity<ApiResponse> getUpcomingRides(
+            @AuthenticationPrincipal UserDetails userDetails) {
+        List<RideResponse> rides = rideService.getUpcomingDriverRides(userDetails.getUsername());
+        return ResponseEntity.ok(new ApiResponse(true, "Upcoming rides fetched", rides));
+    }
+
+    @GetMapping("/completed")
+    public ResponseEntity<ApiResponse> getCompletedRides(
+            @AuthenticationPrincipal UserDetails userDetails) {
+        List<RideResponse> rides = rideService.getCompletedDriverRides(userDetails.getUsername());
+        return ResponseEntity.ok(new ApiResponse(true, "Completed rides fetched", rides));
+    }
+
+    @GetMapping("/driver/completed")
+    public ResponseEntity<ApiResponse> getCompletedDriverRides(
+            @AuthenticationPrincipal UserDetails userDetails) {
+        List<RideResponse> rides = rideService.getCompletedDriverRides(userDetails.getUsername());
+        return ResponseEntity.ok(new ApiResponse(true, "Completed driver rides fetched", rides));
     }
 
     @GetMapping("/debug-search")
@@ -46,12 +68,19 @@ public class RideController {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<List<RideResponse>> searchRides(
+    public ResponseEntity<ApiResponse> searchRides(
             @RequestParam(name = "source", required = false) String source,
             @RequestParam(name = "destination", required = false) String destination) {
-        System.out.println(
-                "DEBUG_CONTROLLER: search endpoint hit with source=[" + source + "], dest=[" + destination + "]");
-        return ResponseEntity.ok(rideService.searchRides(source, destination));
+        try {
+            System.out.println(
+                    "DEBUG_CONTROLLER: search endpoint hit with source=[" + source + "], dest=[" + destination + "]");
+            List<RideResponse> rides = rideService.searchRides(source, destination);
+            return ResponseEntity.ok(new ApiResponse(true, "Rides searched successfully", rides));
+        } catch (Exception e) {
+            System.err.println("ERROR_CONTROLLER: Search failed: " + e.getMessage());
+            e.printStackTrace();
+            return ResponseEntity.status(500).body(new ApiResponse(false, "Search failed: " + e.getMessage(), null));
+        }
     }
 
     @GetMapping("/calculate-fare")
@@ -78,8 +107,61 @@ public class RideController {
     public ResponseEntity<Void> bookRide(
             @AuthenticationPrincipal UserDetails userDetails,
             @PathVariable(name = "rideId") Long rideId,
-            @RequestParam(name = "seats") Integer seats) {
-        rideService.bookRide(userDetails.getUsername(), rideId, seats);
+            @RequestBody com.rideshare.app.dto.request.BookingRequest request) {
+        rideService.bookRide(userDetails.getUsername(), rideId, request);
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/bookings/history")
+    public ResponseEntity<ApiResponse> getBookingHistory(
+            @AuthenticationPrincipal UserDetails userDetails) {
+        List<com.rideshare.app.dto.response.BookingResponse> history = rideService
+                .getUserBookingHistory(userDetails.getUsername());
+        return ResponseEntity.ok(new ApiResponse(true, "Booking history fetched", history));
+    }
+
+    @GetMapping("/bookings/driver")
+    public ResponseEntity<ApiResponse> getDriverBookings(
+            @AuthenticationPrincipal UserDetails userDetails) {
+        System.out.println("DEBUG_CONTROLLER: getDriverBookings hit by user: [" + userDetails.getUsername() + "]");
+        List<com.rideshare.app.dto.response.BookingResponse> bookings = rideService
+                .getDriverBookings(userDetails.getUsername());
+        System.out.println("DEBUG_CONTROLLER: Returning [" + (bookings != null ? bookings.size() : 0) + "] bookings");
+        return ResponseEntity.ok(new ApiResponse(true, "Driver bookings fetched", bookings));
+    }
+
+    @PatchMapping("/bookings/{bookingId}/approve")
+    public ResponseEntity<ApiResponse> approveBooking(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable(name = "bookingId") Long bookingId) {
+        rideService.updateBookingStatus(userDetails.getUsername(), bookingId,
+                com.rideshare.app.model.BookingStatus.APPROVED);
+        return ResponseEntity.ok(new ApiResponse(true, "Booking approved", null));
+    }
+
+    @PatchMapping("/bookings/{bookingId}/reject")
+    public ResponseEntity<ApiResponse> rejectBooking(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable(name = "bookingId") Long bookingId) {
+        rideService.updateBookingStatus(userDetails.getUsername(), bookingId,
+                com.rideshare.app.model.BookingStatus.REJECTED);
+        return ResponseEntity.ok(new ApiResponse(true, "Booking rejected", null));
+    }
+
+
+    @DeleteMapping("/bookings/{bookingId}/cancel")
+    public ResponseEntity<ApiResponse> cancelBooking(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable(name = "bookingId") Long bookingId) {
+        rideService.cancelBooking(userDetails.getUsername(), bookingId);
+        return ResponseEntity.ok(new ApiResponse(true, "Booking cancelled successfully", null));
+    }
+
+    @DeleteMapping("/{rideId}/cancel")
+    public ResponseEntity<ApiResponse> cancelRide(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable(name = "rideId") Long rideId) {
+        rideService.cancelRide(userDetails.getUsername(), rideId);
+        return ResponseEntity.ok(new ApiResponse(true, "Ride cancelled successfully", null));
     }
 }

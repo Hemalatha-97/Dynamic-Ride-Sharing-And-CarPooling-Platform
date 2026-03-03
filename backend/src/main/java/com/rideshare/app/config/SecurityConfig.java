@@ -67,8 +67,11 @@ public class SecurityConfig {
                         .requestMatchers("/api/test/**").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll() // Swagger
                         .requestMatchers("/api/locations/**").permitAll() // Public Location Search
-                        .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/rides/**").permitAll()
+                        .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/rides/search").permitAll()
+                        .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/rides/calculate-fare")
+                        .permitAll()
                         .requestMatchers("/api/rides/debug-search").permitAll()
+                        .requestMatchers("/api/rides/driver", "/api/rides/bookings/**").authenticated()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN") // Restrict Admin
                         .requestMatchers("/api/driver/**").hasAnyRole("DRIVER", "ADMIN")
                         .requestMatchers("/api/passenger/**").hasAnyRole("USER", "ADMIN")

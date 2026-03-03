@@ -1,0 +1,19 @@
+﻿mysql : mysql: [Warning] Using a password on the command line interface can be 
+insecure.
+At line:1 char:1
++ mysql -u root -pSaha@93470 -e "USE ride_sharing_db; SELECT u.id, lc.e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (mysql: [Warning...an be insecure.: 
+   String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+id	email	status
+2	test.passenger@example.com	APPROVED
+4	pullemsahasthra@gmail.com	APPROVED
+5	test.passenger2@example.com	APPROVED
+6	test3.user@example.com	PENDING
+7	test.nopass@example.com	PENDING
+9	admin@example.com	PENDING
+id	email	status
+1	test.driver@example.com	APPROVED
+2	pushpagolla1@gmail.com	APPROVED

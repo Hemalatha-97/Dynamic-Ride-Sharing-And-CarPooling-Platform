@@ -1,0 +1,110 @@
+﻿
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.3)
+
+2026-02-20T00:21:43.309+05:30  INFO 7912 --- [           main] com.rideshare.app.RideShareApplication   : Starting RideShareApplication v0.0.1-SNAPSHOT using Java 17.0.17 with PID 7912 (C:\Users\Balaji\.gemini\antigravity\scratch\ride-sharing-app\backend\target\ride-sharing-app-0.0.1-SNAPSHOT.jar started by Balaji in C:\Users\Balaji\.gemini\antigravity\scratch\ride-sharing-app\backend)
+2026-02-20T00:21:43.312+05:30  INFO 7912 --- [           main] com.rideshare.app.RideShareApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-02-20T00:21:44.361+05:30  INFO 7912 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-20T00:21:44.438+05:30  INFO 7912 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 69 ms. Found 10 JPA repository interfaces.
+2026-02-20T00:21:45.723+05:30  INFO 7912 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 9090 (http)
+2026-02-20T00:21:45.754+05:30  INFO 7912 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-02-20T00:21:45.754+05:30  INFO 7912 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-02-20T00:21:45.872+05:30  INFO 7912 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-02-20T00:21:45.875+05:30  INFO 7912 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2469 ms
+2026-02-20T00:21:46.213+05:30  INFO 7912 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-02-20T00:21:46.383+05:30  INFO 7912 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-02-20T00:21:46.479+05:30  INFO 7912 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-02-20T00:21:47.144+05:30  INFO 7912 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-20T00:21:47.220+05:30  INFO 7912 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-02-20T00:21:47.679+05:30  INFO 7912 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@35e07e19
+2026-02-20T00:21:47.681+05:30  INFO 7912 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-02-20T00:21:47.754+05:30  WARN 7912 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: MySQL8Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-02-20T00:21:47.756+05:30  WARN 7912 --- [           main] org.hibernate.orm.deprecation            : HHH90000026: MySQL8Dialect has been deprecated; use org.hibernate.dialect.MySQLDialect instead
+2026-02-20T00:21:49.549+05:30  INFO 7912 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-20T00:21:49.739+05:30  INFO 7912 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-20T00:21:50.231+05:30  INFO 7912 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-20T00:21:52.006+05:30  INFO 7912 --- [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@4b59a1c1, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@73418044, org.springframework.security.web.context.SecurityContextHolderFilter@6179551b, org.springframework.security.web.header.HeaderWriterFilter@530aa75c, org.springframework.web.filter.CorsFilter@58ec04f4, org.springframework.security.web.authentication.logout.LogoutFilter@74727e41, com.rideshare.app.security.JwtAuthenticationFilter@4f2b1a2f, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@6f4e39b3, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@7ea91c39, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@52b2713a, org.springframework.security.web.session.SessionManagementFilter@440e2406, org.springframework.security.web.access.ExceptionTranslationFilter@7b8d1537, org.springframework.security.web.access.intercept.AuthorizationFilter@21e32876]
+2026-02-20T00:21:52.643+05:30  INFO 7912 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9090 (http) with context path ''
+2026-02-20T00:21:52.674+05:30  INFO 7912 --- [           main] com.rideshare.app.RideShareApplication   : Started RideShareApplication in 9.784 seconds (process running for 10.277)
+Hibernate: select r1_0.id,r1_0.name from roles r1_0 where r1_0.name=?
+Hibernate: select r1_0.id,r1_0.name from roles r1_0 where r1_0.name=?
+Hibernate: select r1_0.id,r1_0.name from roles r1_0 where r1_0.name=?
+Hibernate: select r1_0.id,r1_0.name from roles r1_0 where r1_0.name=?
+Hibernate: select lc1_0.id,lc1_0.created_at,lc1_0.email,lc1_0.is_first_login,lc1_0.password_hash,lc1_0.role_id,lc1_0.temp_password_hash,lc1_0.temp_password_expiry from login_credentials lc1_0 where lc1_0.email=?
+Hibernate: select a1_0.id,a1_0.department,a1_0.employee_id,a1_0.full_name,lc1_0.id,lc1_0.created_at,lc1_0.email,lc1_0.is_first_login,lc1_0.password_hash,lc1_0.role_id,r1_0.id,r1_0.name,lc1_0.temp_password_hash,lc1_0.temp_password_expiry from admins a1_0 join login_credentials lc1_0 on lc1_0.id=a1_0.id left join roles r1_0 on r1_0.id=lc1_0.role_id where a1_0.id=?
+Admin account synced (Created/Updated) successfully: pullemhemalatha@gmail.com
+Hibernate: update login_credentials set email=?,is_first_login=?,password_hash=?,role_id=?,temp_password_hash=?,temp_password_expiry=? where id=?
+2026-02-20T00:22:11.442+05:30  INFO 7912 --- [nio-9090-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-20T00:22:11.443+05:30  INFO 7912 --- [nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-02-20T00:22:11.443+05:30  INFO 7912 --- [nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+DEBUG_FILTER: Processing request POST /api/auth/login
+DEBUG_FILTER: No JWT found
+Hibernate: select lc1_0.id,lc1_0.created_at,lc1_0.email,lc1_0.is_first_login,lc1_0.password_hash,lc1_0.role_id,lc1_0.temp_password_hash,lc1_0.temp_password_expiry from login_credentials lc1_0 where lc1_0.email=?
+Hibernate: select r1_0.id,r1_0.name from roles r1_0 where r1_0.id=?
+Hibernate: select lc1_0.id,lc1_0.created_at,lc1_0.email,lc1_0.is_first_login,lc1_0.password_hash,lc1_0.role_id,lc1_0.temp_password_hash,lc1_0.temp_password_expiry from login_credentials lc1_0 where lc1_0.email=?
+Hibernate: select r1_0.id,r1_0.name from roles r1_0 where r1_0.id=?
+DEBUG_FILTER: Processing request GET /api/admin/debug/check-orphans
+DEBUG_FILTER: JWT found for /api/admin/debug/check-orphans
+DEBUG_FILTER: JWT valid for user: pullemhemalatha@gmail.com
+Hibernate: select lc1_0.id,lc1_0.created_at,lc1_0.email,lc1_0.is_first_login,lc1_0.password_hash,lc1_0.role_id,lc1_0.temp_password_hash,lc1_0.temp_password_expiry from login_credentials lc1_0 where lc1_0.email=?
+Hibernate: select r1_0.id,r1_0.name from roles r1_0 where r1_0.id=?
+DEBUG_FILTER: SecurityContext set for pullemhemalatha@gmail.com
+
+=== ORPHAN RECORD CHECK START ===
+Hibernate: select lc1_0.id,lc1_0.created_at,lc1_0.email,lc1_0.is_first_login,lc1_0.password_hash,lc1_0.role_id,lc1_0.temp_password_hash,lc1_0.temp_password_expiry from login_credentials lc1_0
+Hibernate: select r1_0.id,r1_0.name from roles r1_0 where r1_0.id=?
+Hibernate: select r1_0.id,r1_0.name from roles r1_0 where r1_0.id=?
+Hibernate: select r1_0.id,r1_0.name from roles r1_0 where r1_0.id=?
+Hibernate: select count(*) from users u1_0 where u1_0.id=?
+Hibernate: select count(*) from driver_profiles d1_0 where d1_0.id=?
+ISSUE: LoginCredential ID 3 (test.driver@example.com) has ROLE_DRIVER but no Driver profile.
+Hibernate: select count(*) from users u1_0 where u1_0.id=?
+Hibernate: select count(*) from users u1_0 where u1_0.id=?
+Hibernate: select count(*) from users u1_0 where u1_0.id=?
+=== ORPHAN RECORD CHECK END ===
+
+DEBUG_FILTER: Processing request GET /api/admin/debug/db-dump
+DEBUG_FILTER: JWT found for /api/admin/debug/db-dump
+DEBUG_FILTER: JWT valid for user: pullemhemalatha@gmail.com
+Hibernate: select lc1_0.id,lc1_0.created_at,lc1_0.email,lc1_0.is_first_login,lc1_0.password_hash,lc1_0.role_id,lc1_0.temp_password_hash,lc1_0.temp_password_expiry from login_credentials lc1_0 where lc1_0.email=?
+Hibernate: select r1_0.id,r1_0.name from roles r1_0 where r1_0.id=?
+DEBUG_FILTER: SecurityContext set for pullemhemalatha@gmail.com
+
+=== DATABASE DUMP START ===
+
+--- USERS ---
+Hibernate: select u1_0.id,u1_0.address,u1_0.city,u1_0.country,u1_0.dob,u1_0.first_name,u1_0.gender,u1_0.last_name,u1_0.phone,u1_0.pincode,u1_0.state,u1_0.status from users u1_0
+Hibernate: select lc1_0.id,lc1_0.created_at,lc1_0.email,lc1_0.is_first_login,lc1_0.password_hash,lc1_0.role_id,r1_0.id,r1_0.name,lc1_0.temp_password_hash,lc1_0.temp_password_expiry from login_credentials lc1_0 join roles r1_0 on r1_0.id=lc1_0.role_id where lc1_0.id=?
+Hibernate: select lc1_0.id,lc1_0.created_at,lc1_0.email,lc1_0.is_first_login,lc1_0.password_hash,lc1_0.role_id,r1_0.id,r1_0.name,lc1_0.temp_password_hash,lc1_0.temp_password_expiry from login_credentials lc1_0 join roles r1_0 on r1_0.id=lc1_0.role_id where lc1_0.id=?
+Hibernate: select lc1_0.id,lc1_0.created_at,lc1_0.email,lc1_0.is_first_login,lc1_0.password_hash,lc1_0.role_id,r1_0.id,r1_0.name,lc1_0.temp_password_hash,lc1_0.temp_password_expiry from login_credentials lc1_0 join roles r1_0 on r1_0.id=lc1_0.role_id where lc1_0.id=?
+Hibernate: select lc1_0.id,lc1_0.created_at,lc1_0.email,lc1_0.is_first_login,lc1_0.password_hash,lc1_0.role_id,r1_0.id,r1_0.name,lc1_0.temp_password_hash,lc1_0.temp_password_expiry from login_credentials lc1_0 join roles r1_0 on r1_0.id=lc1_0.role_id where lc1_0.id=?
+ID: 2 | Name: Test Passenger | Email: test.passenger@example.com | Status: APPROVED | Role: ROLE_USER
+ID: 4 | Name: pushpa pullem | Email: pullemsahasthra@gmail.com | Status: APPROVED | Role: ROLE_USER
+ID: 5 | Name: Test Passenger | Email: test.passenger2@example.com | Status: APPROVED | Role: ROLE_USER
+ID: 6 | Name: Test Passenger | Email: test3.user@example.com | Status: PENDING | Role: ROLE_USER
+
+--- DRIVERS ---
+Hibernate: select d1_0.id,d1_0.address,d1_0.city,d1_0.contact_number,d1_0.country,d1_0.dob,d1_0.education_id,d1_0.first_name,d1_0.gender,d1_0.house_number,d1_0.last_name,d1_0.license_number,d1_0.credential_id,d1_0.phone,d1_0.pincode,d1_0.state,d1_0.status,d1_0.vehicle_details from driver_profiles d1_0
+Hibernate: select ed1_0.id,ed1_0.college_12th,ed1_0.grad_college,ed1_0.grad_percentage,ed1_0.grad_year,ed1_0.percentage_10th,ed1_0.percentage_12th,ed1_0.school_10th,ed1_0.year_10th,ed1_0.year_12th from education_details ed1_0 where ed1_0.id=?
+Hibernate: select lc1_0.id,lc1_0.created_at,lc1_0.email,lc1_0.is_first_login,lc1_0.password_hash,lc1_0.role_id,r1_0.id,r1_0.name,lc1_0.temp_password_hash,lc1_0.temp_password_expiry from login_credentials lc1_0 join roles r1_0 on r1_0.id=lc1_0.role_id where lc1_0.id=?
+ID: 1 | Name: Test Driver | Email: test.driver@example.com | Status: APPROVED | Role: ROLE_DRIVER
+
+--- LOGIN CREDENTIALS (RAW) ---
+Hibernate: select lc1_0.id,lc1_0.created_at,lc1_0.email,lc1_0.is_first_login,lc1_0.password_hash,lc1_0.role_id,lc1_0.temp_password_hash,lc1_0.temp_password_expiry from login_credentials lc1_0
+Hibernate: select r1_0.id,r1_0.name from roles r1_0 where r1_0.id=?
+Hibernate: select r1_0.id,r1_0.name from roles r1_0 where r1_0.id=?
+Hibernate: select r1_0.id,r1_0.name from roles r1_0 where r1_0.id=?
+ID: 1 | Email: pullemhemalatha@gmail.com | Role: ROLE_ADMIN | Hash: $2a$10$QwQ1ev6nJzlEMJcTegPXyewCZwTKo2sAgIYdNgWbhQiAAkcmvmdJG | TempHash: null | TempExpiry: null
+ID: 2 | Email: test.passenger@example.com | Role: ROLE_USER | Hash: $2a$10$xE1FEPoFRVLKklyX/17sRud3koN/bp0vcaD89B1xusZjiNIwwdR86 | TempHash: $2a$10$xE1FEPoFRVLKklyX/17sRud3koN/bp0vcaD89B1xusZjiNIwwdR86 | TempExpiry: 2026-02-19T23:10:15.130350
+ID: 3 | Email: test.driver@example.com | Role: ROLE_DRIVER | Hash: $2a$10$40A5qvDUkTIC4IC/mvlrNee6dX3Pg8IAF.pSsCRtd1lApoNQVeDrW | TempHash: $2a$10$40A5qvDUkTIC4IC/mvlrNee6dX3Pg8IAF.pSsCRtd1lApoNQVeDrW | TempExpiry: 2026-02-19T23:10:19.978352
+ID: 4 | Email: pullemsahasthra@gmail.com | Role: ROLE_USER | Hash: $2a$10$i0p/cYXsDMayiwBUJn5P4uPKt/ey7/YczhMDaoVqmKic3LJTvPZEW | TempHash: $2a$10$i0p/cYXsDMayiwBUJn5P4uPKt/ey7/YczhMDaoVqmKic3LJTvPZEW | TempExpiry: 2026-02-19T23:58:39.291682
+ID: 5 | Email: test.passenger2@example.com | Role: ROLE_USER | Hash: $2a$10$mczCokq1..axjgmPg59kBeFvZBbY0L7bpS6vDGa4gShb4XItSbQoq | TempHash: $2a$10$mczCokq1..axjgmPg59kBeFvZBbY0L7bpS6vDGa4gShb4XItSbQoq | TempExpiry: 2026-02-20T00:04:43.583154
+ID: 6 | Email: test3.user@example.com | Role: ROLE_USER | Hash: $2a$10$uNHwr5JRbxVt7XGXP7capuz02OpICotcP1WfWvQNyJhhlKrskiKqW | TempHash: null | TempExpiry: null
+
+=== DATABASE DUMP END ===
+

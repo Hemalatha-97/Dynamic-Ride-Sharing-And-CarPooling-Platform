@@ -1,0 +1,43 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.rideshare:ride-sharing-app >-------------------
+[INFO] Building ride-sharing-app 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ ride-sharing-app ---
+[INFO] Deleting C:\Users\Balaji\Desktop\ride-sharing-app\backend\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ ride-sharing-app ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ride-sharing-app ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 93 source files with javac [debug release 17] to target\classes
+[INFO] /C:/Users/Balaji/Desktop/ride-sharing-app/backend/src/main/java/com/rideshare/app/service/OpenAIService.java: C:\Users\Balaji\Desktop\ride-sharing-app\backend\src\main\java\com\rideshare\app\service\OpenAIService.java uses unchecked or unsafe operations.
+[INFO] /C:/Users/Balaji/Desktop/ride-sharing-app/backend/src/main/java/com/rideshare/app/service/OpenAIService.java: Recompile with -Xlint:unchecked for details.
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/Balaji/Desktop/ride-sharing-app/backend/src/main/java/com/rideshare/app/service/RazorpayService.java:[34,16] reference to info is ambiguous
+  both method info(java.lang.String,java.lang.Object...) in org.slf4j.Logger and method info(java.lang.String,java.lang.Throwable) in org.slf4j.Logger match
+[INFO] 1 error
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.529 s
+[INFO] Finished at: 2026-03-01T21:03:15+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project ride-sharing-app: Compilation failure
+[ERROR] /C:/Users/Balaji/Desktop/ride-sharing-app/backend/src/main/java/com/rideshare/app/service/RazorpayService.java:[34,16] reference to info is ambiguous
+[ERROR]   both method info(java.lang.String,java.lang.Object...) in org.slf4j.Logger and method info(java.lang.String,java.lang.Throwable) in org.slf4j.Logger match
+[ERROR] 
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

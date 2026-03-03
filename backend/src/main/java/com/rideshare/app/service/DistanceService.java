@@ -33,8 +33,9 @@ public class DistanceService {
                         Math.sin(dLon / 2) * Math.sin(dLon / 2);
 
         double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-
-        return EARTH_RADIUS_KM * c;
+        double haversineDistance = EARTH_RADIUS_KM * c;
+        // Apply road circuitry factor (1.35x) for real-world road distance
+        return Math.round(haversineDistance * 1.35 * 100.0) / 100.0;
     }
 
     /**

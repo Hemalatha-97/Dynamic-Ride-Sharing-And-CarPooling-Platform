@@ -12,25 +12,27 @@ const StatusModal = ({ type, title, message, actionLabel, onAction, onClose }) =
             onClick={onClose}
         >
             <motion.div
-                initial={{ scale: 0.9, opacity: 0, y: 20 }}
+                initial={{ scale: 0.95, opacity: 0, y: 30 }}
                 animate={{ scale: 1, opacity: 1, y: 0 }}
-                exit={{ scale: 0.9, opacity: 0, y: 20 }}
-                className="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8 text-center relative overflow-hidden"
+                exit={{ scale: 0.95, opacity: 0, y: 30 }}
+                className="bg-white/90 backdrop-blur-2xl rounded-[3rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.15)] max-w-sm w-full p-10 text-center relative overflow-hidden border border-white/40"
                 onClick={(e) => e.stopPropagation()}
             >
-                <div className={`w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center text-4xl shadow-lg ${type === 'success' ? 'bg-green-100 text-green-500 shadow-green-200' : 'bg-red-100 text-red-500 shadow-red-200'
+                <div className={`w-24 h-24 rounded-full mx-auto mb-8 flex items-center justify-center text-5xl shadow-2xl ${type === 'success'
+                    ? 'bg-green-50 text-green-500 shadow-green-200/50'
+                    : 'bg-red-50 text-red-500 shadow-red-200/50'
                     }`}>
-                    {type === 'success' ? <FaCheck /> : <div className="font-bold text-red-600">!</div>}
+                    {type === 'success' ? <FaCheck className="animate-in zoom-in duration-500" /> : <div className="font-black text-red-500 animate-bounce">!</div>}
                 </div>
-                <h3 className="text-2xl font-black text-slate-900 mb-3">{title}</h3>
-                <p className="text-slate-500 font-medium mb-8 leading-relaxed">
+                <h3 className="text-3xl font-black text-slate-900 mb-4 tracking-tight">{title}</h3>
+                <p className="text-slate-500 font-bold text-sm mb-10 leading-relaxed px-2">
                     {message}
                 </p>
                 <button
                     onClick={onAction}
-                    className={`w-full py-3.5 rounded-xl font-bold text-white shadow-lg transform transition-all hover:-translate-y-1 hover:shadow-xl ${type === 'success'
-                        ? 'bg-gradient-to-r from-green-500 to-emerald-600 shadow-green-500/30'
-                        : 'bg-slate-900 hover:bg-slate-800 shadow-slate-900/20'
+                    className={`w-full py-5 rounded-2xl font-black text-sm uppercase tracking-widest text-white shadow-2xl transform transition-all hover:-translate-y-1 hover:brightness-110 active:scale-95 ${type === 'success'
+                        ? 'bg-emerald-600 shadow-emerald-200'
+                        : 'bg-slate-900 shadow-slate-200'
                         }`}
                 >
                     {actionLabel}

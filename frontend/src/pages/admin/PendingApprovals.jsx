@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import { FaCheck, FaTimes, FaCar, FaUser, FaClock, FaIdCard, FaFileAlt } from 'react-icons/fa';
 import { adminService } from '../../services/api';
 import StatusModal from '../../components/common/StatusModal';
@@ -149,17 +150,19 @@ const PendingApprovals = () => {
             )}
 
             {/* Status Modal Integration */}
-            {modal.isOpen && (
-                <StatusModal
-                    isOpen={modal.isOpen}
-                    type={modal.type}
-                    title={modal.title}
-                    message={modal.message}
-                    actionLabel={modal.actionLabel}
-                    onAction={modal.onAction}
-                    onClose={() => setModal(prev => ({ ...prev, isOpen: false }))}
-                />
-            )}
+            <AnimatePresence>
+                {modal.isOpen && (
+                    <StatusModal
+                        isOpen={modal.isOpen}
+                        type={modal.type}
+                        title={modal.title}
+                        message={modal.message}
+                        actionLabel={modal.actionLabel}
+                        onAction={modal.onAction}
+                        onClose={() => setModal(prev => ({ ...prev, isOpen: false }))}
+                    />
+                )}
+            </AnimatePresence>
         </div>
     );
 };
